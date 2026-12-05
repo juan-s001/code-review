@@ -1,6 +1,6 @@
 # code-review
 
-![code review hero](docs/images/hero.webp)
+![code review hero](docs/images/hero.svg)
 
 Thorough code review, any model.
 
