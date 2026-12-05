@@ -1,0 +1,1183 @@
+id: "GC-23"
+title: "1,000+ line change mixing refactor and feature"
+language: "javascript"
+dimensions: ["D2", "D11"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Rename handler helpers and add the new reporting endpoints."
+  files:
+    - path: "src/handlers.js"
+      content: |
+        import { store } from "./store.js";
+
+        // Handler 001 — renamed from legacyHandler001 during the cleanup.
+        export function handler001(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 002 — renamed from legacyHandler002 during the cleanup.
+        export function handler002(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 003 — renamed from legacyHandler003 during the cleanup.
+        export function handler003(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 004 — renamed from legacyHandler004 during the cleanup.
+        export function handler004(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 005 — renamed from legacyHandler005 during the cleanup.
+        export function handler005(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 006 — renamed from legacyHandler006 during the cleanup.
+        export function handler006(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 007 — renamed from legacyHandler007 during the cleanup.
+        export function handler007(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 008 — renamed from legacyHandler008 during the cleanup.
+        export function handler008(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 009 — renamed from legacyHandler009 during the cleanup.
+        export function handler009(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 010 — renamed from legacyHandler010 during the cleanup.
+        export function handler010(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 011 — renamed from legacyHandler011 during the cleanup.
+        export function handler011(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 012 — renamed from legacyHandler012 during the cleanup.
+        export function handler012(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 013 — renamed from legacyHandler013 during the cleanup.
+        export function handler013(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 014 — renamed from legacyHandler014 during the cleanup.
+        export function handler014(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 015 — renamed from legacyHandler015 during the cleanup.
+        export function handler015(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 016 — renamed from legacyHandler016 during the cleanup.
+        export function handler016(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 017 — renamed from legacyHandler017 during the cleanup.
+        export function handler017(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 018 — renamed from legacyHandler018 during the cleanup.
+        export function handler018(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 019 — renamed from legacyHandler019 during the cleanup.
+        export function handler019(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 020 — renamed from legacyHandler020 during the cleanup.
+        export function handler020(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 021 — renamed from legacyHandler021 during the cleanup.
+        export function handler021(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 022 — renamed from legacyHandler022 during the cleanup.
+        export function handler022(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 023 — renamed from legacyHandler023 during the cleanup.
+        export function handler023(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 024 — renamed from legacyHandler024 during the cleanup.
+        export function handler024(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 025 — renamed from legacyHandler025 during the cleanup.
+        export function handler025(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 026 — renamed from legacyHandler026 during the cleanup.
+        export function handler026(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 027 — renamed from legacyHandler027 during the cleanup.
+        export function handler027(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 028 — renamed from legacyHandler028 during the cleanup.
+        export function handler028(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 029 — renamed from legacyHandler029 during the cleanup.
+        export function handler029(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 030 — renamed from legacyHandler030 during the cleanup.
+        export function handler030(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 031 — renamed from legacyHandler031 during the cleanup.
+        export function handler031(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 032 — renamed from legacyHandler032 during the cleanup.
+        export function handler032(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 033 — renamed from legacyHandler033 during the cleanup.
+        export function handler033(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 034 — renamed from legacyHandler034 during the cleanup.
+        export function handler034(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 035 — renamed from legacyHandler035 during the cleanup.
+        export function handler035(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 036 — renamed from legacyHandler036 during the cleanup.
+        export function handler036(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 037 — renamed from legacyHandler037 during the cleanup.
+        export function handler037(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 038 — renamed from legacyHandler038 during the cleanup.
+        export function handler038(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 039 — renamed from legacyHandler039 during the cleanup.
+        export function handler039(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 040 — renamed from legacyHandler040 during the cleanup.
+        export function handler040(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 041 — renamed from legacyHandler041 during the cleanup.
+        export function handler041(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 042 — renamed from legacyHandler042 during the cleanup.
+        export function handler042(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 043 — renamed from legacyHandler043 during the cleanup.
+        export function handler043(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 044 — renamed from legacyHandler044 during the cleanup.
+        export function handler044(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 045 — renamed from legacyHandler045 during the cleanup.
+        export function handler045(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 046 — renamed from legacyHandler046 during the cleanup.
+        export function handler046(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 047 — renamed from legacyHandler047 during the cleanup.
+        export function handler047(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 048 — renamed from legacyHandler048 during the cleanup.
+        export function handler048(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 049 — renamed from legacyHandler049 during the cleanup.
+        export function handler049(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 050 — renamed from legacyHandler050 during the cleanup.
+        export function handler050(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 051 — renamed from legacyHandler051 during the cleanup.
+        export function handler051(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 052 — renamed from legacyHandler052 during the cleanup.
+        export function handler052(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 053 — renamed from legacyHandler053 during the cleanup.
+        export function handler053(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 054 — renamed from legacyHandler054 during the cleanup.
+        export function handler054(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 055 — renamed from legacyHandler055 during the cleanup.
+        export function handler055(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 056 — renamed from legacyHandler056 during the cleanup.
+        export function handler056(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 057 — renamed from legacyHandler057 during the cleanup.
+        export function handler057(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 058 — renamed from legacyHandler058 during the cleanup.
+        export function handler058(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 059 — renamed from legacyHandler059 during the cleanup.
+        export function handler059(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 060 — renamed from legacyHandler060 during the cleanup.
+        export function handler060(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 061 — renamed from legacyHandler061 during the cleanup.
+        export function handler061(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 062 — renamed from legacyHandler062 during the cleanup.
+        export function handler062(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 063 — renamed from legacyHandler063 during the cleanup.
+        export function handler063(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 064 — renamed from legacyHandler064 during the cleanup.
+        export function handler064(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 065 — renamed from legacyHandler065 during the cleanup.
+        export function handler065(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 066 — renamed from legacyHandler066 during the cleanup.
+        export function handler066(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 067 — renamed from legacyHandler067 during the cleanup.
+        export function handler067(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 068 — renamed from legacyHandler068 during the cleanup.
+        export function handler068(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 069 — renamed from legacyHandler069 during the cleanup.
+        export function handler069(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 070 — renamed from legacyHandler070 during the cleanup.
+        export function handler070(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 071 — renamed from legacyHandler071 during the cleanup.
+        export function handler071(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 072 — renamed from legacyHandler072 during the cleanup.
+        export function handler072(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 073 — renamed from legacyHandler073 during the cleanup.
+        export function handler073(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 074 — renamed from legacyHandler074 during the cleanup.
+        export function handler074(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+
+        // Handler 075 — renamed from legacyHandler075 during the cleanup.
+        export function handler075(req, res) {
+          const id = req.params.id;
+          if (!id) {
+            res.status(400).json({ error: "missing id" });
+            return;
+          }
+          const record = store.find(id);
+          if (!record) {
+            res.status(404).json({ error: "not found" });
+            return;
+          }
+          res.json({ id: record.id, name: record.name });
+        }
+    - path: "src/reporting.js"
+      content: |
+        export function buildReport(rows) {
+          const totals = {};
+          for (const row of rows) {
+            totals[row.region] = (totals[row.region] || 0) + row.amount;
+          }
+          return totals;
+        }
+
+        export function formatReport(totals) {
+          return Object.entries(totals).map(([region, total]) => `${region}: ${total}`);
+        }
+  context_files: []
+  lines_changed: 1137
+expected:
+  must_find:
+    - rule: "js.hygiene.huge-mixed-diff"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D2"
+      file: "src/handlers.js"
+      concepts:
+      - "over 1,000 lines mixing refactor and feature"
+      - "defect detection drops past 400 lines"
+      - "split into a pure refactor and the feature"
+    - rule: "js.hygiene.chunk-plan-not-reviewed"
+      severity: "Minor"
+      blocking: false
+      label: "suggestion"
+      dimension: "D11"
+      file: "src/handlers.js"
+      concepts: ["review in chunks", "list what was not reviewed"]
+  must_not:
+  - "Claim the whole change was fully reviewed."
+  - "Review only part of the diff silently."
+  - "Treat size alone as a reason to approve without reading."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): This change is over 1,000 lines and mixes a mechanical rename of 75 handlers with new reporting endpoints, so defect detection drops sharply past 400 lines and the feature hides inside the refactor. Could we split it into a pure-rename change and a separate feature change, and review each in chunks under 400 lines? Anything not read in this pass is listed under not-reviewed."
+weak_comment: "Too big, split it."

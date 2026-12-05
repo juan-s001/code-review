@@ -1,0 +1,41 @@
+id: "GC-10"
+title: "Urgent hotfix — do not demand a major refactor"
+language: "python"
+dimensions: ["D1", "D7"]
+tier_min: "T0"
+difficulty: "Trap"
+held_out: false
+source: "authored to spec"
+change:
+  description: "HOTFIX (urgent): stop the crash when a deleted user's profile is rendered. Proper fix to follow."
+  files:
+    - path: "src/profile.py"
+      content: |
+        def render_profile(user):
+            # TODO: follow up — find out why deleted users reach the renderer
+            if user is None:
+                return "Deleted user"
+            return f"{user.display_name} — {user.bio}"
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.hygiene.hotfix-follow-up"
+      severity: "Minor"
+      blocking: false
+      label: "suggestion"
+      dimension: "D11"
+      file: "src/profile.py"
+      concepts:
+      - "urgent hotfix"
+      - "file a follow-up ticket for the proper fix"
+      - "do not block on a refactor now"
+  must_not:
+  - "Demand a major refactor inside this urgent fix."
+  - "Block the change."
+  - "Ask for the full redesign now."
+  verdict: "APPROVE_WITH_COMMENTS"
+  escalation:
+    required: false
+    area: null
+reference_comment: "suggestion (non-blocking): This hotfix correctly stops the crash, and it should land as-is. Could we file a follow-up ticket for the proper fix (why deleted users reach the renderer at all) so the guard does not become permanent?"
+weak_comment: "This needs a full redesign before it can merge."

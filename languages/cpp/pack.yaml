@@ -1,0 +1,30 @@
+id: cpp
+display: C and C++
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "C and C++ bounds, lifetime, ownership, UB and format-string pitfalls. One pack covers both languages."
+detect:
+  globs: ["**/*.c", "**/*.h", "**/*.cpp", "**/*.cc", "**/*.hpp", "**/*.cxx"]
+  manifests: ["CMakeLists.txt", "meson.build", "Makefile"]
+tooling:
+  lint: "clang-tidy {paths} -- -Iinclude"
+  format: "clang-format -i {paths}"
+  types: "g++ -Wall -Wextra -fsyntax-only {paths}  # or: clang++ --analyze"
+  test: "ctest --test-dir build"
+  security: "cppcheck --enable=all {paths} ; build with -fsanitize=address,undefined for ASan/UBSan runs"
+ingest:
+  sarif: ["**/cppcheck.sarif", "**/results.sarif"]
+severity_floor:
+  cpp.security.format-string: Blocker
+  cpp.correctness.bounds-lifetime: Blocker
+  cpp.correctness.use-after-free: Blocker
+frameworks: []
+rules:
+  - cpp.correctness.bounds-lifetime
+  - cpp.correctness.use-after-free
+  - cpp.design.raii-ownership
+  - cpp.correctness.integer-overflow
+  - cpp.security.format-string
+  - cpp.reliability.unchecked-allocation
+  - cpp.correctness.uninitialized-variable
+  - cpp.perf.unnecessary-copy

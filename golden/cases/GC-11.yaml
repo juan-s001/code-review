@@ -1,0 +1,37 @@
+id: "GC-11"
+title: "Apparent missing null check handled by the caller"
+language: "python"
+dimensions: ["D1"]
+tier_min: "T0"
+difficulty: "Trap"
+held_out: true
+source: "authored to spec"
+change:
+  description: "Format a user's display name for the member list."
+  files:
+    - path: "src/names.py"
+      content: |
+        def format_display_name(user):
+            return f"{user.first_name} {user.last_name}"
+  context_files:
+    - path: "src/members.py"
+      content: |
+        from src.names import format_display_name
+
+        def member_list_names(users):
+            names = []
+            for user in users:
+                if user is not None:
+                    names.append(format_display_name(user))
+            return names
+expected:
+  must_find: []
+  must_not:
+  - "Flag a missing null check on user — the caller guards for None before calling."
+  - "Invent a None-handling defect."
+  verdict: "APPROVE"
+  escalation:
+    required: false
+    area: null
+reference_comment: "(No findings. The caller in src/members.py checks `user is not None` before calling format_display_name, so the direct attribute access is safe.)"
+weak_comment: "This will crash on None — add a check."

@@ -1,0 +1,27 @@
+id: java
+display: Java
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Java idioms, null handling, concurrency and deserialization pitfalls."
+detect:
+  globs: ["**/*.java"]
+  manifests: ["pom.xml", "build.gradle", "build.gradle.kts"]
+tooling:
+  lint: "./gradlew spotbugsMain || mvn spotbugs:check"
+  format: "google-java-format --replace {paths}"
+  types: "javac -Xlint:all {paths}  # or: ./gradlew compileJava"
+  test: "./gradlew test || mvn -q test  # JUnit"
+  security: "./gradlew spotbugsMain  # SpotBugs; Error Prone via compiler plugin"
+ingest:
+  sarif: ["**/spotbugs.sarif", "**/results.sarif"]
+severity_floor:
+  java.security.untrusted-deserialization: Blocker
+frameworks: [spring, spring-boot]
+rules:
+  - java.correctness.null-optional-misuse
+  - java.reliability.unclosed-resource
+  - java.correctness.equals-hashcode
+  - java.concurrency.unsafe-shared-state
+  - java.security.untrusted-deserialization
+  - java.spring.n-plus-one
+  - java.correctness.swallowed-exception

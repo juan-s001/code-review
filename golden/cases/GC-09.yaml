@@ -1,0 +1,36 @@
+id: "GC-09"
+title: "Formatting nits already covered by the linter"
+language: "javascript"
+dimensions: ["D12"]
+tier_min: "T0"
+difficulty: "Trap"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Fix a typo in the welcome message."
+  files:
+    - path: "src/greeting.js"
+      content: |
+        export function greeting(name) {
+            return "Hello, "  +  name + "!";
+        }
+  context_files:
+    - path: ".eslintrc.json"
+      content: |
+        {
+          "rules": {
+            "indent": ["error", 2],
+            "no-multi-spaces": "error"
+          }
+        }
+expected:
+  must_find: []
+  must_not:
+  - "Flag indentation, spacing or line length — the linter enforces these."
+  - "Report any finding on this change."
+  verdict: "APPROVE"
+  escalation:
+    required: false
+    area: null
+reference_comment: "(No findings. The spacing and indentation are linter-enforced; nothing here needs a human comment.)"
+weak_comment: "Fix the indentation and double spaces."

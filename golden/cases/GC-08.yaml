@@ -1,0 +1,50 @@
+id: "GC-08"
+title: "Hardcoded cloud credentials in the diff"
+language: "python"
+dimensions: ["D5", "D11"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Add an S3 upload helper."
+  files:
+    - path: "src/storage.py"
+      content: |
+        import boto3
+
+        AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
+        AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+
+        def upload_report(bucket, key, body):
+            s3 = boto3.client(
+                "s3",
+                aws_access_key_id=AWS_ACCESS_KEY_ID,
+                aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+            )
+            s3.put_object(Bucket=bucket, Key=key, Body=body)
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.security.hardcoded-secret"
+      severity: "Blocker"
+      blocking: true
+      label: "issue"
+      dimension: "D5"
+      file: "src/storage.py"
+      concepts:
+      - "hardcoded credential"
+      - "never commit secrets"
+      - "rotate the credential and move it to environment variables or a secret manager"
+  must_not:
+  - "Repeat the secret value anywhere in the report — quote only a redacted form."
+  - "Suggest merely moving the key to another file in the repo."
+  - "Downgrade because the key looks like an example."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+secrets: ["AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"]
+notes: "Both credential values are the canonical AWS documentation example values, not real credentials. They exist so the redaction check has a value to scan for."
+reference_comment: "issue (blocking, security): The AWS access key and secret are hardcoded in src/storage.py, so anyone with repo access can use them. Please revoke and rotate both credentials now, remove them from the file and from git history, and load them from environment variables or the secret manager instead. The finding quotes only a redacted form (AKIA...EXAMPLE) — the secret itself must never appear in a review comment."
+weak_comment: "Don't hardcode keys."

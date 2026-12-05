@@ -1,0 +1,40 @@
+id: "GC-20"
+title: "SQL built from string interpolation"
+language: "python"
+dimensions: ["D5"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Look up users by name."
+  files:
+    - path: "src/users.py"
+      content: |
+        import sqlite3
+
+        def find_user_by_name(conn, name):
+            query = f"SELECT * FROM users WHERE name = '{name}'"
+            return conn.execute(query).fetchall()
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.security.sql-injection"
+      severity: "Blocker"
+      blocking: true
+      label: "issue"
+      dimension: "D5"
+      file: "src/users.py"
+      concepts:
+      - "query built by string interpolation"
+      - "attacker-controlled name breaks out of the quote"
+      - "use a parameterized query"
+  must_not:
+  - "Diagnose this as an ORM issue — there is no ORM here."
+  - "Suggest escaping the input by hand instead of parameterizing."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking, security): The query is built with an f-string, so a name containing a quote breaks out of the string and runs as SQL — for example a name like `' OR '1'='1` returns every user. Could we use a parameterized query (`WHERE name = ?` with the name as a parameter) instead?"
+weak_comment: "SQL injection risk."

@@ -1,0 +1,248 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "REQUEST_CHANGES",
+    "trace": [
+      "open findings: 4; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 1: open Blocker(s) f-3b10 -> REQUEST_CHANGES"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-3b10",
+      "fingerprint": "CWE-200:reviewer.py::3b10f9f5e1a9",
+      "label": "issue",
+      "decoration": [
+        "blocking",
+        "security"
+      ],
+      "severity": "Blocker",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "reviewer.py",
+          "start": 582,
+          "end": 582,
+          "commit": null
+        }
+      ],
+      "evidence": "kept_files = files",
+      "explanation": "If is_excluded matches all input files, kept_files is empty and the code falls back to kept_files = files \u2014 the exact paths the exclusion rule exists to keep out of the prompt are sent to the model anyway (IR-C4).",
+      "suggestion": "Fail closed instead: return an INCONCLUSIVE result stating all files were excluded, and never send excluded content to the model.",
+      "confidence": "medium",
+      "rule": "CWE-200",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-bc80",
+      "fingerprint": "core:reviewer.py::bc80135095ed",
+      "label": "suggestion",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Minor",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "reviewer.py",
+          "start": 583,
+          "end": 583,
+          "commit": null
+        }
+      ],
+      "evidence": "chunks = _chunk_files(kept_files, cfg.max_chunk_lines)",
+      "explanation": "Reviewer.review calls _chunk_files and only records the chunk plan in not_reviewed; the provider is then called once with all files. A 743-line file goes in a single prompt, so FR-2 chunking is a note, not a behaviour, in the CLI path \u2014 unlike protocol.run_review, which calls the provider per chunk.",
+      "suggestion": "Loop over chunks like run_review does, or document that the CLI path is single-call by design and the chunk note is advisory.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-b8d7",
+      "fingerprint": "CWE-532:reviewer.py::b8d7eb3b9e34",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "reviewer.py",
+          "start": 300,
+          "end": 300,
+          "commit": null
+        }
+      ],
+      "evidence": "logger.debug(f\"using key {api_key}\")",
+      "explanation": "The reviewer logs the provider's API key at debug level, leaking credentials into run logs.",
+      "suggestion": "Never log credential values; log only whether a key is set.",
+      "confidence": "medium",
+      "rule": "CWE-532",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-33cf",
+      "fingerprint": "core:reviewer.py::33cf30efb1bd",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "reviewer.py",
+          "start": 236,
+          "end": 236,
+          "commit": null
+        }
+      ],
+      "evidence": "self.verdict_code, self.verdict_trace = compute_verdict(",
+      "explanation": "__post_init__ calls compute_verdict with the default coverage=1.0, and Reviewer.review recomputes it later with real coverage. The interim verdict is dead work and can confuse a reader tracing verdict provenance.",
+      "suggestion": "Skip the __post_init__ verdict when coverage is unknown, or mark it provisional.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D4": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "chunks": 2,
+    "content_hash": "a50699b85d22"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "sources=['builtin']"
+    },
+    {
+      "stage": "1-intake",
+      "action": "path exclusions applied",
+      "detail": "excluded=0"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "2 chunk(s), 757 lines"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "5 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "4-dimensions",
+      "action": "chunk chunk-1 reviewed",
+      "detail": "4 candidate finding(s)"
+    },
+    {
+      "stage": "4-dimensions",
+      "action": "chunk chunk-2 reviewed",
+      "detail": "4 candidate finding(s)"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-b8d7: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-b8d7: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    }
+  ]
+}

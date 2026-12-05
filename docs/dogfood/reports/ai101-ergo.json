@@ -1,0 +1,443 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "REQUEST_CHANGES",
+    "trace": [
+      "open findings: 12; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 1: open Blocker(s) f-0df7 -> REQUEST_CHANGES"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-0df7",
+      "fingerprint": "CWE-362:ergo_doorkeeper.py::0df724056f4a",
+      "label": "issue",
+      "decoration": [
+        "blocking",
+        "security"
+      ],
+      "severity": "Blocker",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 383,
+          "end": 383,
+          "commit": null
+        }
+      ],
+      "evidence": "stop_here = True",
+      "explanation": "run_loop sets stop_here=True when a call needs approval, but the inner for loop over tool_uses keeps going: a second tool call in the same turn is still sent to guard.handle() and, on ALLOW, still executes \u2014 even though the run is supposed to be paused for human approval.",
+      "suggestion": "Break out of the tool_uses loop as soon as stop_here is set, or collect the remaining tool_uses and return NEEDS_APPROVAL results for them without executing.",
+      "confidence": "medium",
+      "rule": "CWE-362",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-7932",
+      "fingerprint": "CWE-798:ergo_doorkeeper.py::793230bd4c78",
+      "label": "issue",
+      "decoration": [
+        "blocking",
+        "security"
+      ],
+      "severity": "Major",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 64,
+          "end": 64,
+          "commit": null
+        }
+      ],
+      "evidence": "AGENT_KEY = \"key-ops-456\"",
+      "explanation": "AGENT_KEY = 'key-ops-456' is a credential-shaped literal in source code. A scanner would flag it as a hardcoded secret.",
+      "suggestion": "Load the demo key from an env var with a documented demo default, or move it into the test/demo config.",
+      "confidence": "medium",
+      "rule": "CWE-798",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-2e3d",
+      "fingerprint": "core:ergo_doorkeeper.py::2e3d07319d3b",
+      "label": "suggestion",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Minor",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 323,
+          "end": 323,
+          "commit": null
+        }
+      ],
+      "evidence": "message = response[\"output\"][\"message\"]",
+      "explanation": "message = response['output']['message'] raises KeyError if Bedrock returns an unexpected shape (throttling payload, empty output). The broad except in main() turns that into a generic 'Bedrock call failed' with no hint it was a shape problem.",
+      "suggestion": "Use response.get('output', {}).get('message') and fail with a clear 'unexpected Converse response shape' message when it is missing.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-a249",
+      "fingerprint": "CWE-862:ergo_doorkeeper.py::a249b1a03554",
+      "label": "suggestion",
+      "decoration": [
+        "non-blocking",
+        "security"
+      ],
+      "severity": "Minor",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 447,
+          "end": 447,
+          "commit": null
+        }
+      ],
+      "evidence": "parser.add_argument(\"--approve\", action=\"store_true\",",
+      "explanation": "The --approve flag lets the demo auto-approve NEEDS_APPROVAL actions, including DROP TABLE. A user who copies this harness pattern into a real tool could auto-approve destructive SQL.",
+      "suggestion": "Keep the flag demo-only (it is) and add a confirmation prompt naming the action before approving.",
+      "confidence": "medium",
+      "rule": "CWE-862",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-3642",
+      "fingerprint": "CWE-78:ergo_doorkeeper.py::3642f5a8ab5b",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 200,
+          "end": 200,
+          "commit": null
+        }
+      ],
+      "evidence": "subprocess.run(command, shell=True)",
+      "explanation": "The harness passes model-chosen commands to a shell without validation, so a prompt-injected command can run arbitrary shell code.",
+      "suggestion": "Validate the command against an allowlist before executing.",
+      "confidence": "medium",
+      "rule": "CWE-78",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-fab8",
+      "fingerprint": "core:ergo_doorkeeper.py::fab8f4da8ab3",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 9999,
+          "end": 9999,
+          "commit": null
+        }
+      ],
+      "evidence": "if \"text\" in b]",
+      "explanation": "input_tokens and output_tokens accumulate without a cap, so a very long run could overflow the counters.",
+      "suggestion": "Cap or reset the counters per turn.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-1654",
+      "fingerprint": "core:ergo_doorkeeper.py::16549fc6e97b",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D4",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 311,
+          "end": 311,
+          "commit": null
+        }
+      ],
+      "evidence": "for _turn in range(max_turns):",
+      "explanation": "The for-else 'Stopped after N turns' branch has no test; a regression that breaks the turn limit would pass silently.",
+      "suggestion": "Add a mock client whose script never ends in text and assert the stop message appears.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-949d",
+      "fingerprint": "core:ergo_doorkeeper.py::949d1f089508",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 329,
+          "end": 329,
+          "commit": null
+        }
+      ],
+      "evidence": "result.final_text = \" \".join(texts)",
+      "explanation": "result.final_text is overwritten on every turn that returns text, so a multi-turn text exchange keeps only the last turn's text. Harmless in the mock script (one text turn) but lossy in real mode.",
+      "suggestion": "Append instead: result.final_text = ' '.join([result.final_text, *texts]).strip() or keep a list of text turns.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-664a",
+      "fingerprint": "core:ergo_doorkeeper.py::664a01001bc6",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 245,
+          "end": 245,
+          "commit": null
+        }
+      ],
+      "evidence": "def cost_usd(self) -> float:",
+      "explanation": "RunResult.cost_usd and the module-level cost_usd() compute the same formula. Two copies can drift.",
+      "suggestion": "Delete one; have the property call the module function.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-b9d3",
+      "fingerprint": "core:ergo_doorkeeper.py::b9d3d8aba9f6",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 58,
+          "end": 58,
+          "commit": null
+        }
+      ],
+      "evidence": "MAX_TOKENS = 8192",
+      "explanation": "8192 is unexplained.",
+      "suggestion": "Name the reason (Ergo reasons; floor is 8192).",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-5f63",
+      "fingerprint": "core:ergo_doorkeeper.py::5f63f36e8a5b",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 59,
+          "end": 59,
+          "commit": null
+        }
+      ],
+      "evidence": "MAX_TURNS = 10",
+      "explanation": "10 is unexplained.",
+      "suggestion": "Name it MAX_TURNS = 10  # demo budget.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-a049",
+      "fingerprint": "core:ergo_doorkeeper.py::a049204c6fe1",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "ergo_doorkeeper.py",
+          "start": 174,
+          "end": 174,
+          "commit": null
+        }
+      ],
+      "evidence": "MOCK_USAGE_PER_CALL = {\"inputTokens\": 120, \"outputTokens\": 60}",
+      "explanation": "120/60 are unexplained.",
+      "suggestion": "Comment that they are arbitrary fake usage for cost math.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D4": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [
+    "chunking: 504 lines in 2 chunks; consider splitting this change (P10/FR-2)"
+  ],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock-1",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "model": "dogfood-mock-1",
+    "provider": "Dogfood mock (deterministic stand-in, NOT a live model)",
+    "mode": "thorough"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "strictness=strict"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "2 chunk(s)"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "4 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-3642: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-fab8: cited line does not exist in the file \u2014 downgraded to Question"
+    },
+    {
+      "stage": "6-consolidate",
+      "action": "nit cap applied",
+      "detail": "dropped 3 nit(s) over cap 5"
+    }
+  ]
+}

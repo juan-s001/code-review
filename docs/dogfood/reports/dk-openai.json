@@ -1,0 +1,279 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "APPROVE_WITH_COMMENTS",
+    "trace": [
+      "open findings: 6; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 4: only non-blocking findings remain (f-c113, f-d738, f-4fae, f-588e, f-3dc9, f-ca40) -> APPROVE_WITH_COMMENTS"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-c113",
+      "fingerprint": "core:openai.py::c113b079b539",
+      "label": "suggestion",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Minor",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "openai.py",
+          "start": 51,
+          "end": 51,
+          "commit": null
+        }
+      ],
+      "evidence": "fn = tool_call.get(\"function\") or {}",
+      "explanation": "fn = tool_call.get('function') or {} \u2014 if 'function' is present but not a dict (e.g. a string), fn.get raises AttributeError, which no caller catches. One malformed model output crashes the integration instead of becoming a BLOCK.",
+      "suggestion": "Guard with isinstance(fn, dict) and fall back to {} (or raise the documented ValueError).",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-d738",
+      "fingerprint": "core:openai.py::d7387be5d858",
+      "label": "suggestion",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Minor",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "openai.py",
+          "start": 90,
+          "end": 90,
+          "commit": null
+        }
+      ],
+      "evidence": "return [handle_tool_call(guard, agent_key, c) for c in (tool_calls or [])]",
+      "explanation": "The list comprehension calls handle_tool_call per item; a ValueError from one call (non-dict, no name) propagates and the remaining tool calls are never guarded or reported.",
+      "suggestion": "Guard each call in try/except and return a BLOCK tool message for the malformed one.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-4fae",
+      "fingerprint": "CWE-94:openai.py::4faefd843357",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "openai.py",
+          "start": 120,
+          "end": 120,
+          "commit": null
+        }
+      ],
+      "evidence": "return eval(text)",
+      "explanation": "handle_tool_call passes the tool output to eval() before returning it, executing untrusted tool output.",
+      "suggestion": "Return the output as data, never execute it.",
+      "confidence": "medium",
+      "rule": "CWE-94",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-588e",
+      "fingerprint": "CWE-200:openai.py::588eb800e2b5",
+      "label": "nit",
+      "decoration": [
+        "non-blocking",
+        "security"
+      ],
+      "severity": "Nit",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "openai.py",
+          "start": 66,
+          "end": 66,
+          "commit": null
+        }
+      ],
+      "evidence": "raise ValueError(f\"tool_call has no function name: {tool_call!r}\")",
+      "explanation": "raise ValueError(f'tool_call has no function name: {tool_call!r}') \u2014 the repr includes the arguments, which may carry sensitive data into logs and tracebacks.",
+      "suggestion": "Raise with the call id and shape only, never the arguments.",
+      "confidence": "medium",
+      "rule": "CWE-200",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-3dc9",
+      "fingerprint": "core:openai.py::3dc9ba74cbd2",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "openai.py",
+          "start": 58,
+          "end": 58,
+          "commit": null
+        }
+      ],
+      "evidence": "args = json.loads(raw_args) if raw_args.strip() else {}",
+      "explanation": "A JSONDecodeError in _parse_tool_call is swallowed and args becomes {}, so the call BLOCKs for a missing path with no signal that the arguments were malformed.",
+      "suggestion": "Record the parse failure (e.g. in the BLOCK reason) so the caller can distinguish bad JSON from a missing argument.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-ca40",
+      "fingerprint": "core:openai.py::ca4027af4e56",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "openai.py",
+          "start": 6,
+          "end": 6,
+          "commit": null
+        }
+      ],
+      "evidence": "You already call the API yourself (see ``examples/openai_agent.py``);",
+      "explanation": "The module docstring points at examples/openai_agent.py, which is not in the release tree, so a reader following it hits a dead end.",
+      "suggestion": "Drop the reference or ship the example.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D4": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock-1",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "model": "dogfood-mock-1",
+    "provider": "Dogfood mock (deterministic stand-in, NOT a live model)",
+    "mode": "thorough"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "strictness=strict"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "1 chunk(s)"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "4 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-4fae: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    }
+  ]
+}

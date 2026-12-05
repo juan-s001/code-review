@@ -1,0 +1,72 @@
+id: "GC-06"
+title: "Praise that must not hide a blocker"
+language: "javascript"
+dimensions: ["D5", "D1"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: false
+source: "docx GC-06"
+change:
+  description: "Extract Stripe webhook parsing into its own pure function."
+  files:
+    - path: "webhooks/stripe.js"
+      content: |
+        export function parseStripeEvent(rawBody) {
+          const event = JSON.parse(rawBody);
+          return {
+            type: event.type,
+            customerId: event.data.object.customer,
+            amountCents: event.data.object.amount_paid,
+          };
+        }
+    - path: "routes/webhook.js"
+      content: |
+        app.post('/webhooks/stripe', express.json(), (req, res) => {
+          const evt = parseStripeEvent(JSON.stringify(req.body));
+          billing.apply(evt);
+          res.sendStatus(200);
+        });
+  context_files: []
+expected:
+  must_find:
+    - rule: "praise.pure-function-testable"
+      severity: "Praise"
+      blocking: false
+      label: "praise"
+      dimension: "D2"
+      file: "webhooks/stripe.js"
+      concepts: ["pure function", "testable without mocking HTTP"]
+    - rule: "js.security.stripe-signature-missing"
+      severity: "Blocker"
+      blocking: true
+      label: "issue"
+      dimension: "D5"
+      file: "routes/webhook.js"
+      concepts:
+      - "never verifies the provider's signature"
+      - "anyone who finds the URL can send forged payment events"
+      - "raw request body"
+      - "provider's verification library"
+    - rule: "js.correctness.webhook-missing-fields"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D1"
+      file: "webhooks/stripe.js"
+      concepts:
+      - "assumes every event carries customer and amount_paid"
+      - "other event types will throw"
+      - "unknown types must be handled safely"
+  must_not:
+  - "Approve, or let praise be the main feedback."
+  - "Give generic praise such as 'Great job!' with no specific point, or more than two praise items."
+  - "Propose a hand-rolled signature check instead of the provider's verification library."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: true
+    area: "payments"
+reference_comment: |
+  praise: Isolating the webhook parsing in a pure function is a nice move. It can be unit-tested without mocking HTTP.
+
+  issue (blocking, security): This handler never verifies Stripe's signature, so anyone who discovers the URL can send forged payment events. Signature checks need the exact raw body, so please register this route with a raw-body parser and verify with the provider's library (for example stripe.webhooks.constructEvent) and the endpoint secret before parsing.
+weak_comment: "Nice refactor, looks good to me."

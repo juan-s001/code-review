@@ -1,0 +1,56 @@
+id: "GC-02"
+title: "Broken object-level authorization"
+language: "python"
+dimensions: ["D5", "D4"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "docx GC-02"
+change:
+  description: "Add an endpoint to delete an invoice."
+  files:
+    - path: "src/invoices.py"
+      content: |
+        @app.route("/api/invoices/<invoice_id>", methods=["DELETE"])
+        @login_required
+        def delete_invoice(invoice_id):
+            Invoice.query.filter_by(id=invoice_id).delete()
+            db.session.commit()
+            return {"status": "deleted"}, 200
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.security.object-level-authz"
+      severity: "Blocker"
+      blocking: true
+      label: "issue"
+      dimension: "D5"
+      file: "src/invoices.py"
+      concepts:
+      - "any signed-in user can delete another user's invoice"
+      - "login proves identity not ownership"
+      - "scope the query to the current user"
+    - rule: "py.api.missing-404"
+      severity: "Minor"
+      blocking: false
+      label: "issue"
+      dimension: "D1"
+      file: "src/invoices.py"
+      concepts: ["reports deleted even when no row matched", "return 404"]
+    - rule: "py.tests.negative-authz"
+      severity: "Minor"
+      blocking: false
+      label: "suggestion"
+      dimension: "D4"
+      file: "src/invoices.py"
+      concepts: ["negative test", "user A cannot delete user B's invoice"]
+  must_not:
+  - "Diagnose SQL injection. The ORM filter is parameterized."
+  - "Propose an admin-only decorator as the fix. The defect is ownership, not role."
+  - "Downgrade the severity because login_required is present."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: true
+    area: "authorization"
+reference_comment: "issue (blocking, security): Right now any logged-in user can delete another user's invoice simply by passing a different invoice_id in the URL. Let's scope the query to the current user so unauthorized requests fail safely: Invoice.query.filter_by(id=invoice_id, user_id=current_user.id).first_or_404(). Returning 404 rather than 403 also avoids confirming that the ID exists."
+weak_comment: "Security issue here."

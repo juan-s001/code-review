@@ -1,0 +1,110 @@
+#!/bin/sh
+# codereview-ci — thin headless wrapper around `python -m codereview`.
+#
+# Runs the CLI with --format json, normalises its output to the
+# feature-spec report (adapters/_verdict.py), and exits with the spec
+# exit code: 0 APPROVE/APPROVE_WITH_COMMENTS, 10 REQUEST_CHANGES,
+# 11 NEEDS_HUMAN, 12 INCONCLUSIVE, 1 tool error. The CLI itself returns
+# spec exit codes, so the wrapper passes verdict codes through and
+# maps only real tool/usage failures (CLI exit 1 or 2) to 1.
+#
+# Usage:
+#   codereview-ci --model ergo --target diff:main [--out review.json]
+#                 [--mode thorough|two-axis] [--spec f] [--standards f...]
+#                 [--max-tokens N] [--config path] [--dry-run]
+# Extra arguments are forwarded to `python -m codereview review`.
+# No model key is needed for --dry-run. Never posts or writes to the
+# repo; only --out (when given) is written.
+set -eu
+
+MODEL="ergo"
+TARGET="diff"
+OUT=""
+EXTRA=""
+DRY_RUN=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --model) MODEL="$2"; shift 2 ;;
+    --target) TARGET="$2"; shift 2 ;;
+    --out) OUT="$2"; shift 2 ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --mode|--spec|--max-tokens|--config|--strictness|--review-config) EXTRA="$EXTRA $1 $2"; shift 2 ;;
+    --standards) EXTRA="$EXTRA $1"; shift
+      while [ $# -gt 0 ] && case "$1" in --*) false;; *) true;; esac; do
+        EXTRA="$EXTRA $1"; shift
+      done ;;
+    --help|-h)
+      echo "usage: codereview-ci --model <name> --target <path|diff|diff:base> [--out review.json] [review flags...]"
+      echo "exit codes: 0 APPROVE/APPROVE_WITH_COMMENTS, 10 REQUEST_CHANGES, 11 NEEDS_HUMAN, 12 INCONCLUSIVE, 1 tool error"
+      exit 0 ;;
+    *) EXTRA="$EXTRA $1"; shift ;;
+  esac
+done
+
+# Resolve repo root: the directory containing codereview/ and adapters/.
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)
+cd "$ROOT"
+
+TMP_JSON=$(mktemp)
+trap 'rm -f "$TMP_JSON"' EXIT INT TERM
+
+# shellcheck disable=SC2086
+if [ "$DRY_RUN" = 1 ]; then
+  python3 -m codereview review "$TARGET" --model "$MODEL" --dry-run $EXTRA
+  exit 0
+fi
+
+# shellcheck disable=SC2086
+# NOTE: the review runs inside `if` so `set -e` does not abort the
+# script on a verdict exit code (10/11/12) before we can read it.
+if python3 -m codereview review "$TARGET" --model "$MODEL" --format json $EXTRA > "$TMP_JSON"; then
+  CLI_RC=0
+else
+  CLI_RC=$?
+fi
+case "$CLI_RC" in
+  0|10|11|12)
+    # Verdict exit codes (0 approve, 10 REQUEST_CHANGES, 11 NEEDS_HUMAN,
+    # 12 INCONCLUSIVE): the JSON report was written; translate below.
+    ;;
+  *)
+    # Anything else (1 tool error, 2 usage error) means no usable report.
+    echo "codereview-ci: tool error (CLI exited $CLI_RC; see above)" >&2
+    exit 1
+    ;;
+esac
+
+# Translate CLI JSON -> canonical report and map the verdict to an exit code.
+# Current CLI output is already canonical (pass-through); legacy v0.1
+# output is translated. The verdict may be a string (legacy) or an
+# object {"verdict": ..., "trace": [...]} (canonical).
+CODE=$(CODEREVIEW_CI_JSON="$TMP_JSON" python3 - <<'PYEOF'
+import json, os, sys
+sys.path.insert(0, os.path.join(os.getcwd(), "adapters"))
+from _verdict import translate_cli_result, exit_code_for_verdict
+path = os.environ["CODEREVIEW_CI_JSON"]
+with open(path, encoding="utf-8") as fh:
+    cli_json = json.load(fh)
+report = translate_cli_result(cli_json)
+with open(path, "w", encoding="utf-8") as fh:
+    json.dump(report, fh, indent=2)
+verdict = report["verdict"]
+if isinstance(verdict, dict):
+    verdict = verdict.get("verdict", "INCONCLUSIVE")
+print(f"{verdict} (exit {exit_code_for_verdict(verdict)}) — "
+      f"{len(report['findings'])} finding(s)")
+print(exit_code_for_verdict(verdict))
+PYEOF
+)
+# The heredoc prints the verdict line, then the bare exit code on the last line.
+EXIT_CODE=$(printf '%s\n' "$CODE" | tail -n 1)
+printf '%s\n' "$CODE" | head -n -1
+
+if [ -n "$OUT" ]; then
+  cp "$TMP_JSON" "$OUT"
+  echo "codereview-ci: wrote $OUT"
+fi
+
+exit "$EXIT_CODE"

@@ -1,0 +1,27 @@
+id: ruby
+display: Ruby
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Ruby/Rails N+1, mass assignment, interpolation and metaprogramming pitfalls."
+detect:
+  globs: ["**/*.rb", "**/*.rake", "Gemfile", "Rakefile"]
+  manifests: ["Gemfile", "*.gemspec"]
+tooling:
+  lint: "rubocop --format json {paths}"
+  format: "rubocop -a {paths}"
+  types: "sorbet tc  # only if Sorbet is adopted; otherwise n/a"
+  test: "bundle exec rspec || bundle exec rake test"
+  security: "brakeman -f json -o /tmp/brakeman.json"
+ingest:
+  sarif: ["**/brakeman.sarif", "**/results.sarif"]
+severity_floor:
+  rb.security.mass-assignment: Blocker
+  rb.security.string-sql: Blocker
+frameworks: [rails, sinatra]
+rules:
+  - rb.perf.n-plus-one
+  - rb.security.mass-assignment
+  - rb.security.string-sql
+  - rb.design.metaprogramming-hidden-flow
+  - rb.correctness.silent-rescue
+  - rb.security.unsafe-eval

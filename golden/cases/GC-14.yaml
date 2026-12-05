@@ -1,0 +1,37 @@
+id: "GC-14"
+title: "Destructive migration with no rollback"
+language: "sql"
+dimensions: ["D9"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Remove the legacy nickname column."
+  files:
+    - path: "migrations/20261203_drop_nickname.sql"
+      content: |
+        -- Up
+        ALTER TABLE users DROP COLUMN nickname;
+  context_files: []
+expected:
+  must_find:
+    - rule: "sql.migration.destructive-no-rollback"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D9"
+      file: "migrations/20261203_drop_nickname.sql"
+      concepts:
+      - "destructive operation"
+      - "no rollback or down migration"
+      - "data loss is irreversible once deployed"
+  must_not:
+  - "Approve a DROP COLUMN without a rollback plan."
+  - "Treat this as a style issue."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: true
+    area: "data migrations"
+reference_comment: "issue (blocking): DROP COLUMN permanently deletes every user's nickname with no down migration, so a bad deploy cannot be rolled back and the data is gone. Could we add a reversible migration (or a batched backfill plus a separate drop after a release) before this lands?"
+weak_comment: "Dropping columns is bad."

@@ -1,0 +1,26 @@
+id: shell
+display: Shell
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "POSIX shell / bash quoting, error propagation and portability pitfalls."
+detect:
+  globs: ["**/*.sh", "**/*.bash", "**/*.zsh"]
+  manifests: ["Makefile"]
+tooling:
+  lint: "shellcheck -f json {paths}"
+  format: "shfmt -w {paths}"
+  types: "n/a — shell is untyped; shellcheck is the checker"
+  test: "bats tests/"
+  security: "shellcheck -f json {paths}"
+ingest:
+  sarif: ["**/shellcheck.sarif", "**/results.sarif"]
+severity_floor:
+  sh.security.eval-usage: Blocker
+frameworks: []
+rules:
+  - sh.correctness.unquoted-variable
+  - sh.security.eval-usage
+  - sh.reliability.missing-error-propagation
+  - sh.compatibility.portability
+  - sh.security.temp-file
+  - sh.design.parse-ls-output

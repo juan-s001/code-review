@@ -1,0 +1,40 @@
+id: "GC-15"
+title: "Unpinned dependency from an unfamiliar publisher"
+language: "javascript"
+dimensions: ["D14"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Add string helpers via a new package."
+  files:
+    - path: "package.json"
+      content: |
+        {
+          "name": "app",
+          "version": "1.0.0",
+          "dependencies": {
+            "fast-utils-x": "latest"
+          }
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "js.deps.unpinned-unfamiliar"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D14"
+      file: "package.json"
+      concepts:
+      - "unpinned version"
+      - "unfamiliar publisher"
+      - "license and maintenance not checked"
+  must_not: ["Approve an unpinned latest dependency.", "Treat this as a nit."]
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: true
+    area: "dependencies"
+reference_comment: "issue (blocking): fast-utils-x is pinned to `latest` from an unfamiliar publisher, so any future release — including a compromised or breaking one — would be installed silently, and its license and maintenance have not been checked. Could we pin an exact version, verify the publisher and license, and confirm the lockfile is updated?"
+weak_comment: "New dependency, be careful."

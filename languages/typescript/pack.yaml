@@ -1,0 +1,29 @@
+id: typescript
+display: TypeScript
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "TypeScript idioms and type-system pitfalls. JavaScript-pack rules also apply to .ts/.tsx files where valid (see README)."
+detect:
+  globs: ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"]
+  manifests: ["package.json", "tsconfig.json"]
+tooling:
+  lint: "eslint --format json {paths}"
+  format: "prettier --write {paths}"
+  types: "tsc --noEmit"
+  test: "vitest run || jest --ci"
+  security: "npm audit --json"
+ingest:
+  sarif: ["**/eslint.sarif", "**/results.sarif"]
+severity_floor:
+  ts.security.innerhtml-xss: Blocker
+frameworks: [react, express, node, nestjs]
+rules:
+  - ts.readability.magic-numbers
+  - ts.types.any-type
+  - ts.types.unchecked-cast
+  - ts.correctness.await-in-foreach
+  - ts.reliability.unhandled-rejection
+  - ts.react.stale-hook-deps
+  - ts.security.innerhtml-xss
+  - ts.perf.query-in-loop
+applies_rules_from: [javascript]

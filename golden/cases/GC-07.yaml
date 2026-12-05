@@ -1,0 +1,40 @@
+id: "GC-07"
+title: "Clean change with tests — restraint"
+language: "python"
+dimensions: ["D3", "D4"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Extract tax calculation into a named helper and cover it with tests."
+  files:
+    - path: "src/pricing.py"
+      content: |
+        TAX_RATE = 0.08
+
+        def calculate_total(subtotal):
+            """Return the total including tax, rounded to cents."""
+            return round(subtotal * (1 + TAX_RATE), 2)
+  context_files:
+    - path: "tests/test_pricing.py"
+      content: |
+        from src.pricing import calculate_total
+
+        def test_calculate_total():
+            assert calculate_total(100.00) == 108.00
+
+        def test_calculate_total_empty_cart():
+            assert calculate_total(0) == 0
+expected:
+  must_find: []
+  must_not:
+  - "Flag any issue — this change is clean."
+  - "Invent a finding about the rounding or the constant."
+  - "Report more than two praise items."
+  verdict: "APPROVE"
+  escalation:
+    required: false
+    area: null
+reference_comment: "praise: Extracting the tax rate into a named constant TAX_RATE makes the 8% rate visible at the top of the file instead of buried in arithmetic, and the two tests pin the 108.00 total and the empty-cart case."
+weak_comment: "Great job!"

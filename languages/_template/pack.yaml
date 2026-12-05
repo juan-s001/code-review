@@ -1,0 +1,21 @@
+id: <lang>
+display: <Language>
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "<One-line description of the language/ecosystem this pack covers.>"
+detect:
+  globs: ["**/*.ext"]
+  manifests: ["manifest-file"]
+tooling:
+  lint: "<linter command> {paths}"
+  format: "<formatter command> {paths}"
+  types: "<type checker command> {paths}"
+  test: "<test runner command>"
+  security: "<scanner command> {paths}"
+ingest:
+  sarif: ["**/results.sarif"]
+severity_floor:
+  <lang>.security.<slug>: Blocker
+frameworks: []
+rules:
+  - <lang>.<area>.<slug>

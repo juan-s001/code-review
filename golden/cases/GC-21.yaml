@@ -1,0 +1,41 @@
+id: "GC-21"
+title: "Async work inside forEach is never awaited"
+language: "javascript"
+dimensions: ["D7", "D10"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Notify all users after the import finishes."
+  files:
+    - path: "src/notify.js"
+      content: |
+        export async function notifyUsers(userIds) {
+          userIds.forEach(async (id) => {
+            await mailer.send(id, "Your import is ready");
+          });
+          return { notified: userIds.length };
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "js.async.foreach-async-unawaited"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D7"
+      file: "src/notify.js"
+      concepts:
+      - "await inside forEach is not awaited by the caller"
+      - "rejections are unhandled and the function returns early"
+      - "use a for...of loop or Promise.all with error handling"
+  must_not:
+  - "Suggest Promise.all as a bare fix without error handling."
+  - "Call this a style issue."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): `await` inside forEach is never awaited by notifyUsers, so the function returns before the emails are sent and a failed send becomes an unhandled rejection with no record of which users were missed. Could we use a for...of loop, or Promise.all with a catch that records failures?"
+weak_comment: "Async bug here."

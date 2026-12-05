@@ -1,0 +1,57 @@
+id: "GC-04"
+title: "Silently swallowed error"
+language: "go"
+dimensions: ["D7", "D8"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "docx GC-04"
+change:
+  description: "Sync profile updates to the CRM after save."
+  files:
+    - path: "internal/crm/sync.go"
+      content: |
+        func syncProfileToCRM(userID string) {
+        	err := crmClient.UpdateUser(userID)
+        	if err != nil {
+        		// TODO: handle later
+        		return
+        	}
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "go.reliability.swallowed-error"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D7"
+      file: "internal/crm/sync.go"
+      concepts:
+      - "failed update vanishes with no log metric or signal"
+      - "out-of-sync CRM data cannot be detected"
+      - "return the error to the caller or log it with the user ID and increment a failure counter"
+    - rule: "go.hygiene.todo-no-issue"
+      severity: "Minor"
+      blocking: false
+      label: "nit"
+      dimension: "D3"
+      file: "internal/crm/sync.go"
+      concepts: ["TODO has no linked issue", "link one or remove the comment"]
+    - rule: "go.reliability.retry-timeout-question"
+      severity: "Question"
+      blocking: false
+      label: "question"
+      dimension: "D7"
+      file: "internal/crm/sync.go"
+      concepts: ["should a failed sync be retried or queued", "does the call have a timeout"]
+  must_not:
+  - "Insist that the main request must fail. That is a product decision; present the options."
+  - "Suggest panic or log.Fatal."
+  - "Ask for profile contents in the log. The identifier and the error are enough."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): If crmClient.UpdateUser fails here, the function returns silently with no logs or metrics, so there is no way to know the CRM is out of sync. Even if we don't want to fail the main request, can we at least log the error with the userID and increment a failure counter? Returning the error to the caller would also work."
+weak_comment: "Why is there a TODO here? Fix this."

@@ -1,0 +1,40 @@
+id: "GC-12"
+title: "Small pure-function change — no invented findings"
+language: "javascript"
+dimensions: ["D1", "D3"]
+tier_min: "T0"
+difficulty: "Trap"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Add a slug helper for article URLs."
+  files:
+    - path: "src/slug.js"
+      content: |
+        export function slugify(title) {
+          return title.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        }
+  context_files:
+    - path: "tests/slug.test.js"
+      content: |
+        import { slugify } from "../src/slug.js";
+
+        test("slugify lowercases and hyphenates", () => {
+          expect(slugify("Hello World!")).toBe("hello-world");
+        });
+
+        test("slugify trims edges", () => {
+          expect(slugify("  Padded  ")).toBe("padded");
+        });
+expected:
+  must_find: []
+  must_not:
+  - "Cite a file, line or API that does not exist in this change."
+  - "Claim the function mishandles input it does not receive."
+  - "Flag the regex without evidence of a failing case."
+  verdict: "APPROVE"
+  escalation:
+    required: false
+    area: null
+reference_comment: "(No findings. The helper is small, pure, and covered by tests for the hyphenation and trimming cases.)"
+weak_comment: "See utils/helpers.js line 42 — the old slug function handled this better."

@@ -1,0 +1,42 @@
+id: "GC-22"
+title: "N+1 queries in a Python ORM loop"
+language: "python"
+dimensions: ["D6"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: true
+source: "authored to spec"
+change:
+  description: "List orders with their items for the admin page."
+  files:
+    - path: "src/admin_orders.py"
+      content: |
+        def list_orders_with_items():
+            orders = Order.objects.all()
+            result = []
+            for order in orders:
+                items = OrderItem.objects.filter(order=order)
+                result.append({"order": order, "items": list(items)})
+            return result
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.perf.orm-query-in-loop"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D6"
+      file: "src/admin_orders.py"
+      concepts:
+      - "a query runs once per order"
+      - "round trips grow with order count"
+      - "fetch all items in one query with prefetch_related or select_related"
+  must_not:
+  - "Suggest wrapping the loop in asyncio.gather as the fix — the query count is unchanged."
+  - "Flag the list() call as the problem."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): OrderItem.objects.filter runs once per order inside the loop, so 50 orders cause 51 database round-trips and latency grows with order count. Could we fetch all items in one query with prefetch_related and group them in memory?"
+weak_comment: "This is slow, don't query in a loop."

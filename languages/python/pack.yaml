@@ -1,0 +1,30 @@
+id: python
+display: Python
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Python 3 idioms, pitfalls, security sinks and tooling."
+detect:
+  globs: ["**/*.py", "**/*.pyi"]
+  manifests: ["pyproject.toml", "requirements*.txt", "setup.py", "Pipfile"]
+tooling:
+  lint: "ruff check --output-format=json {paths}"
+  format: "ruff format {paths}"
+  types: "mypy --show-error-codes {paths}"
+  test: "pytest -q"
+  security: "bandit -r {paths} -f json"
+ingest:
+  sarif: ["**/bandit.sarif", "**/results.sarif"]
+severity_floor:
+  py.security.object-level-authz: Blocker
+  py.security.unsafe-deserialization: Blocker
+  py.security.string-sql-shell: Blocker
+frameworks: [django, flask, fastapi]
+rules:
+  - py.security.object-level-authz
+  - py.correctness.mutable-default-arg
+  - py.correctness.overbroad-except
+  - py.security.unsafe-deserialization
+  - py.security.string-sql-shell
+  - py.concurrency.blocking-in-async
+  - py.reliability.missing-context-manager
+  - py.perf.n-plus-one-orm

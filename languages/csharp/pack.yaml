@@ -1,0 +1,27 @@
+id: csharp
+display: C#
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "C# disposal, async, nullable-reference and LINQ/ORM pitfalls."
+detect:
+  globs: ["**/*.cs"]
+  manifests: ["*.csproj", "*.sln"]
+tooling:
+  lint: "dotnet build /p:RunAnalyzers=true  # Roslyn analyzers"
+  format: "dotnet format"
+  types: "dotnet build"
+  test: "dotnet test"
+  security: "dotnet build /p:RunAnalyzers=true ; dotnet list package --vulnerable"
+ingest:
+  sarif: ["**/roslyn.sarif", "**/results.sarif"]
+severity_floor:
+  cs.security.string-sql: Blocker
+frameworks: [aspnet-core, entity-framework]
+rules:
+  - cs.reliability.missing-dispose
+  - cs.concurrency.async-void
+  - cs.concurrency.blocking-on-async
+  - cs.correctness.nullable-misuse
+  - cs.perf.deferred-linq
+  - cs.perf.n-plus-one-orm
+  - cs.security.string-sql

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/codereview/schemas/report.schema.json",
+  "title": "Code review report",
+  "type": "object",
+  "required": [
+    "intent",
+    "verdict",
+    "findings",
+    "dimension_status",
+    "not_reviewed",
+    "versions",
+    "config_hash",
+    "usage"
+  ],
+  "properties": {
+    "intent": {
+      "type": "object",
+      "required": [
+        "summary"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "missing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "trace"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "REQUEST_CHANGES",
+            "INCONCLUSIVE",
+            "NEEDS_HUMAN",
+            "APPROVE_WITH_COMMENTS",
+            "APPROVE"
+          ]
+        },
+        "trace": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "escalation_touched": {
+          "type": "boolean"
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "finding.schema.json"
+      }
+    },
+    "dimension_status": {
+      "type": "object",
+      "patternProperties": {
+        "^D([1-9]|1[0-4])$": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14"
+      ]
+    },
+    "not_reviewed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "versions": {
+      "type": "object",
+      "required": [
+        "codereview",
+        "standard"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "config_hash": {
+      "type": "string"
+    },
+    "usage": {
+      "type": "object"
+    },
+    "run_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

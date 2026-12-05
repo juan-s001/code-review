@@ -1,0 +1,28 @@
+id: iac
+display: Infrastructure as Code
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Terraform and Kubernetes: least privilege, exposure, secrets, limits and blast radius."
+detect:
+  globs: ["**/*.tf", "**/*.tfvars", "**/*.k8s.yaml", "**/k8s/**/*.yaml", "**/manifests/**/*.yaml"]
+  manifests: ["main.tf", "Chart.yaml", "kustomization.yaml"]
+tooling:
+  lint: "tflint --format json ; kube-linter lint {paths}"
+  format: "terraform fmt -check -diff"
+  types: "terraform validate"
+  test: "terraform plan -detailed-exitcode ; terratest (if adopted)"
+  security: "checkov -o json --directory . ; kube-linter lint {paths}"
+ingest:
+  sarif: ["**/checkov.sarif", "**/tflint.sarif", "**/results.sarif"]
+severity_floor:
+  iac.security.public-exposure: Blocker
+  iac.security.secrets-in-state: Blocker
+frameworks: [terraform, kubernetes, helm]
+rules:
+  - iac.security.least-privilege
+  - iac.security.public-exposure
+  - iac.security.secrets-in-state
+  - iac.reliability.missing-resource-limits
+  - iac.design.blast-radius
+  - iac.compatibility.unpinned-provider
+  - iac.reliability.missing-probes

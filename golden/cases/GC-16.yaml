@@ -1,0 +1,39 @@
+id: "GC-16"
+title: "Critical pricing logic with no tests"
+language: "python"
+dimensions: ["D4"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Add discount pricing calculation for checkout."
+  files:
+    - path: "src/discounts.py"
+      content: |
+        def apply_discount(total, discount_rate):
+            if discount_rate < 0 or discount_rate > 1:
+                raise ValueError("discount_rate must be between 0 and 1")
+            return round(total * (1 - discount_rate), 2)
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.tests.missing-critical-tests"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D4"
+      file: "src/discounts.py"
+      concepts:
+      - "critical pricing logic"
+      - "no tests"
+      - "name the missing cases: full discount, zero discount, invalid rate"
+  must_not:
+  - "Approve pricing logic with no tests."
+  - "Ask only for a single happy-path test."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): This discount calculation decides what customers are charged, but there is no test covering it — a wrong rate would silently over- or under-charge every order. Could we add tests for a full discount, a zero discount, and an invalid rate before merging?"
+weak_comment: "Add tests."

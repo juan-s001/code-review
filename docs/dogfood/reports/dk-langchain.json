@@ -1,0 +1,203 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "APPROVE_WITH_COMMENTS",
+    "trace": [
+      "open findings: 3; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 4: only non-blocking findings remain (f-7624, f-6df5, f-ea57) -> APPROVE_WITH_COMMENTS"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-7624",
+      "fingerprint": "CWE-862:langchain.py::76240eb5b93d",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "langchain.py",
+          "start": 60,
+          "end": 60,
+          "commit": null
+        }
+      ],
+      "evidence": "return run_command_impl(command)  # no guard",
+      "explanation": "The run_command wrapper calls the underlying tool directly without going through guard.handle().",
+      "suggestion": "Route every wrapper through guarded_call.",
+      "confidence": "medium",
+      "rule": "CWE-862",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-6df5",
+      "fingerprint": "core:langchain.py::6df5890a3027",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "langchain.py",
+          "start": 95,
+          "end": 95,
+          "commit": null
+        }
+      ],
+      "evidence": "raise ValueError(f\"unknown Doorkeeper tool: {tool_name!r}\")",
+      "explanation": "make_langchain_tool validates membership in _KNOWN_TOOLS before calling _make_func, so _make_func's ValueError can only fire on a direct internal call. Dead defensive branch.",
+      "suggestion": "Drop the raise or keep it as an assertion with a comment.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-ea57",
+      "fingerprint": "core:langchain.py::ea57b3c6ee5f",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "langchain.py",
+          "start": 83,
+          "end": 83,
+          "commit": null
+        }
+      ],
+      "evidence": "def call_api(host: str, endpoint: str = \"status\") -> str:",
+      "explanation": "The LangChain wrapper gives call_api a default endpoint of 'status', so a model that omits the endpoint gets a silent default instead of a visible missing-argument error.",
+      "suggestion": "Make endpoint required (no default) so the schema forces the model to choose.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D4": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock-1",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "model": "dogfood-mock-1",
+    "provider": "Dogfood mock (deterministic stand-in, NOT a live model)",
+    "mode": "thorough"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "strictness=strict"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "1 chunk(s)"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "4 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-7624: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    }
+  ]
+}

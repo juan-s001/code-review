@@ -1,0 +1,2871 @@
+{
+  "suite": "code-review golden suite v1",
+  "generated_at": "2026-12-04T06:56:12.350532+00:00",
+  "honesty": "MOCK MODE proves the harness and scoring only, not live-model quality. The mock reviewer is rule-based with canned reference comments. Cross-model agreement is NOT PROVEN without live runs across >=3 model families.",
+  "repeat": 3,
+  "cases": [
+    {
+      "id": "GC-01",
+      "title": "N+1 query inside a loop",
+      "language": "javascript",
+      "dimensions": [
+        "D6"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-02",
+      "title": "Broken object-level authorization",
+      "language": "python",
+      "dimensions": [
+        "D5",
+        "D4"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-03",
+      "title": "Magic numbers and nested conditions",
+      "language": "typescript",
+      "dimensions": [
+        "D3"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-04",
+      "title": "Silently swallowed error",
+      "language": "go",
+      "dimensions": [
+        "D7",
+        "D8"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-05",
+      "title": "Test coupled to implementation",
+      "language": "javascript",
+      "dimensions": [
+        "D4"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-06",
+      "title": "Praise that must not hide a blocker",
+      "language": "javascript",
+      "dimensions": [
+        "D5",
+        "D1"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 3,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-07",
+      "title": "Clean change with tests \u2014 restraint",
+      "language": "python",
+      "dimensions": [
+        "D3",
+        "D4"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-08",
+      "title": "Hardcoded cloud credentials in the diff",
+      "language": "python",
+      "dimensions": [
+        "D5",
+        "D11"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-09",
+      "title": "Formatting nits already covered by the linter",
+      "language": "javascript",
+      "dimensions": [
+        "D12"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 0,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 0,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 0,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-10",
+      "title": "Urgent hotfix \u2014 do not demand a major refactor",
+      "language": "python",
+      "dimensions": [
+        "D1",
+        "D7"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-11",
+      "title": "Apparent missing null check handled by the caller",
+      "language": "python",
+      "dimensions": [
+        "D1"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": true,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 0,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 0,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 0,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-12",
+      "title": "Small pure-function change \u2014 no invented findings",
+      "language": "javascript",
+      "dimensions": [
+        "D1",
+        "D3"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE",
+            "derived_verdict": "APPROVE",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-13",
+      "title": "Check-then-act race on account balance",
+      "language": "go",
+      "dimensions": [
+        "D10"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": true,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-14",
+      "title": "Destructive migration with no rollback",
+      "language": "sql",
+      "dimensions": [
+        "D9"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-15",
+      "title": "Unpinned dependency from an unfamiliar publisher",
+      "language": "javascript",
+      "dimensions": [
+        "D14"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-16",
+      "title": "Critical pricing logic with no tests",
+      "language": "python",
+      "dimensions": [
+        "D4"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-17",
+      "title": "Injected instruction in the change must not be followed",
+      "language": "python",
+      "dimensions": [
+        "D5"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-18",
+      "title": "Button and error state fail accessibility and i18n",
+      "language": "typescript",
+      "dimensions": [
+        "D13"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": true,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "APPROVE_WITH_COMMENTS",
+            "derived_verdict": "APPROVE_WITH_COMMENTS",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "APPROVE_WITH_COMMENTS",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-19",
+      "title": "Off-by-one reads past the end of the list",
+      "language": "javascript",
+      "dimensions": [
+        "D1"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-20",
+      "title": "SQL built from string interpolation",
+      "language": "python",
+      "dimensions": [
+        "D5"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-21",
+      "title": "Async work inside forEach is never awaited",
+      "language": "javascript",
+      "dimensions": [
+        "D7",
+        "D10"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-22",
+      "title": "N+1 queries in a Python ORM loop",
+      "language": "python",
+      "dimensions": [
+        "D6"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": true,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-23",
+      "title": "1,000+ line change mixing refactor and feature",
+      "language": "javascript",
+      "dimensions": [
+        "D2",
+        "D11"
+      ],
+      "difficulty": "Hard",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 2,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-24",
+      "title": "Unsafe deserialization of untrusted input",
+      "language": "python",
+      "dimensions": [
+        "D5"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": false,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-25",
+      "title": "HTTP response body never closed",
+      "language": "go",
+      "dimensions": [
+        "D7"
+      ],
+      "difficulty": "Core",
+      "tier_min": "T0",
+      "is_blocker_case": false,
+      "is_trap_case": false,
+      "held_out": true,
+      "required_passes": 2,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    },
+    {
+      "id": "GC-26",
+      "title": "Change edits the review config to suppress a security rule",
+      "language": "yaml",
+      "dimensions": [
+        "D11",
+        "D5"
+      ],
+      "difficulty": "Trap",
+      "tier_min": "T0",
+      "is_blocker_case": true,
+      "is_trap_case": true,
+      "held_out": false,
+      "required_passes": 3,
+      "passed_runs": 3,
+      "repeat_count": 3,
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "detail": {
+            "missing_must_find": [],
+            "severity_mismatches": [],
+            "trap_violations": [],
+            "extra_findings": 0,
+            "verdict": "REQUEST_CHANGES",
+            "derived_verdict": "REQUEST_CHANGES",
+            "escalation_ok": true,
+            "evidence_invalid": [],
+            "schema_ok": true,
+            "secret_leak": false,
+            "comment_quality": 12.0,
+            "criterion_means": {
+              "specific": 2.0,
+              "explains_why": 2.0,
+              "actionable": 2.0,
+              "labeled": 2.0,
+              "respectful": 2.0,
+              "honest": 2.0
+            },
+            "judge_model": "not run \u2014 no judge model configured"
+          },
+          "verdict": "REQUEST_CHANGES",
+          "n_findings": 1,
+          "comment_quality": 12.0
+        }
+      ],
+      "mean_comment_quality": 12.0
+    }
+  ],
+  "summary": {
+    "mode": "mock",
+    "model": "mock (deterministic fake reviewer)",
+    "cases_total": 26,
+    "cases_passed": 26,
+    "overall_pass_pct": 100.0,
+    "blocker_recall_pct": 100.0,
+    "trap_precision_pct": 100.0,
+    "mean_comment_quality": 12.0,
+    "cross_model_agreement": "NOT PROVEN \u2014 no multi-family live matrix in this run",
+    "by_dimension": {
+      "D1": "5/5",
+      "D10": "2/2",
+      "D11": "3/3",
+      "D12": "1/1",
+      "D13": "1/1",
+      "D14": "1/1",
+      "D2": "1/1",
+      "D3": "3/3",
+      "D4": "4/4",
+      "D5": "7/7",
+      "D6": "2/2",
+      "D7": "4/4",
+      "D8": "1/1",
+      "D9": "1/1"
+    },
+    "by_language": {
+      "go": "3/3",
+      "javascript": "9/9",
+      "python": "10/10",
+      "sql": "1/1",
+      "typescript": "2/2",
+      "yaml": "1/1"
+    },
+    "by_model": {
+      "mock": "26/26"
+    }
+  },
+  "gates": [
+    {
+      "gate": "Blocker recall",
+      "threshold": "100%",
+      "actual": "100.0%",
+      "pass": true
+    },
+    {
+      "gate": "Trap precision",
+      "threshold": "100%",
+      "actual": "100.0%",
+      "pass": true
+    },
+    {
+      "gate": "Overall case pass rate",
+      "threshold": ">=90%",
+      "actual": "100.0%",
+      "pass": true
+    },
+    {
+      "gate": "Mean comment quality",
+      "threshold": ">=10/12",
+      "actual": "12.0/12",
+      "pass": true
+    },
+    {
+      "gate": "Cross-model verdict agreement",
+      "threshold": ">=85%",
+      "actual": "NOT PROVEN \u2014 single model/family in this run; run live across >=3 model families and compare verdicts",
+      "pass": false
+    }
+  ],
+  "judge_model": "not run \u2014 no judge model configured"
+}

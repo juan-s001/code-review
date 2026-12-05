@@ -1,0 +1,27 @@
+id: go
+display: Go
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Go error handling, goroutines, context and interface pitfalls."
+detect:
+  globs: ["**/*.go"]
+  manifests: ["go.mod", "go.sum"]
+tooling:
+  lint: "golangci-lint run ./...  # includes go vet and staticcheck"
+  format: "gofmt -l -w {paths}"
+  types: "go vet ./..."
+  test: "go test -race ./..."
+  security: "staticcheck ./... ; golangci-lint run --enable gosec ./..."
+ingest:
+  sarif: ["**/golangci-lint.sarif", "**/results.sarif"]
+severity_floor: {}
+frameworks: [gin, echo, grpc]
+rules:
+  - go.reliability.swallowed-error
+  - go.correctness.ignored-error
+  - go.concurrency.goroutine-leak
+  - go.perf.defer-in-loop
+  - go.concurrency.data-race
+  - go.correctness.nil-interface
+  - go.reliability.unclosed-response-body
+  - go.design.error-wrapping

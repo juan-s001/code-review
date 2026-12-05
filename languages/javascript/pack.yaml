@@ -1,0 +1,32 @@
+id: javascript
+display: JavaScript
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "JavaScript (ES2020+) idioms, pitfalls, security sinks and tooling."
+detect:
+  globs: ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"]
+  manifests: ["package.json"]
+tooling:
+  lint: "eslint --format json {paths}"
+  format: "prettier --write {paths}"
+  types: "tsc --noEmit --allowJs --checkJs {paths}"
+  test: "jest --ci || vitest run"
+  security: "npm audit --json"
+ingest:
+  sarif: ["**/eslint.sarif", "**/results.sarif"]
+severity_floor:
+  js.security.webhook-signature: Blocker
+  js.security.innerhtml-xss: Blocker
+  js.security.prototype-pollution: Major
+frameworks: [react, express, node]
+rules:
+  - js.perf.query-in-loop
+  - js.security.webhook-signature
+  - js.correctness.webhook-event-shape
+  - js.tests.coupled-to-implementation
+  - js.correctness.implicit-coercion
+  - js.reliability.unhandled-rejection
+  - js.correctness.await-in-foreach
+  - js.security.innerhtml-xss
+  - js.security.prototype-pollution
+  - js.react.stale-hook-deps

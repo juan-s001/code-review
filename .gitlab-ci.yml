@@ -1,0 +1,181 @@
+# Code Review — GitLab CI (MR review, pilot)
+#
+# ADVISORY ONLY. This job reviews, comments, and votes — it never
+# merges an MR and never approves one. A human owns every merge.
+# - REQUEST_CHANGES (exit 10) fails the pipeline.
+# - NEEDS_HUMAN (exit 11) fails the pipeline: a change touching an
+#   FR-11 escalation area (auth, authz, crypto, payments, migrations,
+#   new dependencies, infra permissions, concurrency primitives) can
+#   NEVER be auto-approved — a human must look before merge.
+# - INCONCLUSIVE (exit 12) and tool error (exit 1) fail the pipeline.
+# There is no auto-merge step and no approval API call. Removing this
+# file (or the `code-review` job) turns the whole thing off.
+#
+# Equivalent of .github/workflows/code-review.yml for GitLab: runs on
+# merge-request pipelines, runs the CLI headless via
+# adapters/cli/codereview-ci (no interactive prompts, IR-E2), posts the
+# report as an MR discussion, and uploads JSON + SARIF + Markdown as
+# artifacts (30 days, IR-E4). Matrix: linux / macOS / Windows (IR-E5;
+# Windows and macOS via tagged runners — see adapters/ci/README.md).
+#
+# Required setup (see adapters/ci/README.md and docs/PILOT.md): the
+# model API key as a masked CI/CD variable, named for the model
+# (ergo -> AWS_BEARER_TOKEN_BEDROCK, claude -> ANTHROPIC_API_KEY,
+# gemini -> GEMINI_API_KEY, kimi -> MOONSHOT_API_KEY,
+# muse -> MUSE_API_KEY). Nothing is hardcoded. If the variable for the
+# configured model is not set, the job runs a documented dry-run check
+# (prompt builds, no key, no tokens) and then FAILS with a clear
+# message — it never silently approves.
+#
+# Cache (IR-E4): keyed on the MR source branch + content hash of the
+# standard, language packs, profiles, bundle version and review config
+# + profile + model. Deliberately NOT keyed on the commit SHA: the
+# cache carries the previous run's review.json forward so the next
+# commit can pass it as --previous (FR-10 incremental re-review —
+# findings already resolved are never repeated). Every MR update
+# re-runs the review anyway (rules: merge_request_event); the cache
+# exists to carry the previous report, not to skip runs. The review
+# itself always covers the full MR diff; "incremental" means the
+# previous-report filter, not a delta-only diff.
+
+stages:
+  - review
+
+variables:
+  CODEREVIEW_MODEL: "${CODEREVIEW_MODEL:-ergo}"
+  CODEREVIEW_PROFILE: "${CODEREVIEW_PROFILE:-strict}"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+code-review:
+  stage: review
+  # MR pipelines only (IR-E2): opened, updated, reopened MRs.
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  parallel:
+    matrix:
+      - RUNNER_OS: [linux, macos, windows]
+  tags:
+    # Provide runners tagged linux / macos / windows. If only Linux
+    # runners exist, delete the macos/windows matrix entries.
+    - $RUNNER_OS
+  cache:
+    # Branch + content hash (see header): restores the previous
+    # commit's review.json for --previous. `files:` hashes the listed
+    # files' contents; globs are supported.
+    key:
+      prefix: "codereview-$RUNNER_OS-$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME-${CODEREVIEW_PROFILE}-${CODEREVIEW_MODEL}"
+      files:
+        - VERSION
+        - codereview.yaml
+        - standard/**/*
+        - languages/**/*
+        - profiles/**/*
+        - adapters/**/*
+    paths:
+      - .codereview-cache/
+    policy: pull-push
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - review.json
+      - review.sarif
+      - review.md
+    reports:
+      # SARIF is picked up by GitLab code-quality / SAST dashboards
+      # where supported; the JSON is the canonical report.
+      sast: review.sarif
+  before_script:
+    - python3 --version
+    - chmod +x adapters/cli/codereview-ci
+    # Ergo runs on Bedrock and needs boto3; other models are stdlib-only.
+    - if [ "$CODEREVIEW_MODEL" = "ergo" ]; then python3 -m pip install boto3; fi
+  script:
+    # Fail loudly if the model key is missing — never silently approve.
+    # Runs the documented dry-run check first (proves the wiring and
+    # that the prompt builds, with no key and no tokens), then fails.
+    - |
+      case "$CODEREVIEW_MODEL" in
+        ergo)   KEY_VAR="AWS_BEARER_TOKEN_BEDROCK"; KEY_VAL="${AWS_BEARER_TOKEN_BEDROCK:-}" ;;
+        claude) KEY_VAR="ANTHROPIC_API_KEY";       KEY_VAL="${ANTHROPIC_API_KEY:-}" ;;
+        gemini) KEY_VAR="GEMINI_API_KEY";          KEY_VAL="${GEMINI_API_KEY:-}" ;;
+        kimi)   KEY_VAR="MOONSHOT_API_KEY";        KEY_VAL="${MOONSHOT_API_KEY:-}" ;;
+        muse)   KEY_VAR="MUSE_API_KEY";            KEY_VAL="${MUSE_API_KEY:-}" ;;
+        *)      KEY_VAR="(unknown model $CODEREVIEW_MODEL)"; KEY_VAL="" ;;
+      esac
+      if [ -z "$KEY_VAL" ]; then
+        echo "ERROR: No model key: set the $KEY_VAR masked CI/CD variable for model '$CODEREVIEW_MODEL' (Settings > CI/CD > Variables), or set CODEREVIEW_MODEL to a model whose key is set. Running the documented dry-run check instead — this job will still FAIL."
+        ./adapters/cli/codereview-ci \
+          --model "${CODEREVIEW_MODEL}" \
+          --target "diff:${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_MERGE_REQUEST_TARGET_BRANCH_SHA}" \
+          --dry-run
+        echo "ERROR: Dry-run passed, but no model key is configured so no real review ran."
+        exit 1
+      fi
+      echo "Model key $KEY_VAR is set."
+    # Restore the previous report for incremental re-review (FR-10).
+    - |
+      if [ -f .codereview-cache/review.json ]; then
+        cp .codereview-cache/review.json previous-review.json
+        echo "Previous report restored; resolved findings will not be repeated."
+      else
+        echo "No previous report in cache (first run on this MR, or cache missed)."
+      fi
+    # Headless run. codereview-ci exits 10 on REQUEST_CHANGES, 11
+    # NEEDS_HUMAN, 12 INCONCLUSIVE, 1 tool error, 0 otherwise.
+    # Capture the code so we can post the report before failing.
+    - |
+      set +e
+      PREV_ARGS=""
+      if [ -f previous-review.json ]; then PREV_ARGS="--previous previous-review.json"; fi
+      # shellcheck disable=SC2086
+      ./adapters/cli/codereview-ci \
+        --model "${CODEREVIEW_MODEL}" \
+        --target "diff:${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_MERGE_REQUEST_TARGET_BRANCH_SHA}" \
+        --out review.json $PREV_ARGS
+      echo "REVIEW_EXIT=$?" > review.exit
+      set -e
+    # Save this report for the next commit's --previous.
+    - |
+      if [ -f review.json ]; then
+        mkdir -p .codereview-cache
+        cp review.json .codereview-cache/review.json
+      fi
+    - |
+      python3 - <<'PYEOF'
+      import json
+      from codereview.render import render_markdown, render_sarif
+      with open("review.json", encoding="utf-8") as fh:
+          report = json.load(fh)
+      with open("review.sarif", "w", encoding="utf-8") as fh:
+          fh.write(render_sarif(report))
+      with open("review.md", "w", encoding="utf-8") as fh:
+          fh.write(render_markdown(report))
+      PYEOF
+    # Post the report as an MR discussion (Linux job only, one comment).
+    - |
+      if [ "$RUNNER_OS" = "linux" ]; then
+        BODY=$(python3 -c "import json; print(json.dumps({'body': open('review.md').read()}))")
+        curl --fail --silent --show-error --request POST \
+          --header "PRIVATE-TOKEN: $CI_JOB_TOKEN" \
+          --header "Content-Type: application/json" \
+          --data "$BODY" \
+          "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" \
+        || echo "warning: could not post MR note (needs api scope on CI_JOB_TOKEN)"
+      fi
+    # Fail the pipeline on REQUEST_CHANGES (exit 10), NEEDS_HUMAN (11),
+    # tool error (1), or INCONCLUSIVE (12). NEEDS_HUMAN fails on
+    # purpose: an escalation area needs a human before merge, and this
+    # job never auto-approves it.
+    - |
+      EXIT_CODE=$(cut -d= -f2 review.exit)
+      if [ "$EXIT_CODE" = "10" ]; then
+        echo "Code review verdict is REQUEST_CHANGES — see the MR discussion and review.json."
+        exit 1
+      elif [ "$EXIT_CODE" = "1" ] || [ "$EXIT_CODE" = "12" ]; then
+        echo "Code review could not complete (exit $EXIT_CODE). See logs."
+        exit 1
+      elif [ "$EXIT_CODE" = "11" ]; then
+        echo "Code review verdict is NEEDS_HUMAN — an escalation area needs a human before merge."
+        exit 1
+      fi

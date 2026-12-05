@@ -1,0 +1,40 @@
+id: "GC-19"
+title: "Off-by-one reads past the end of the list"
+language: "javascript"
+dimensions: ["D1"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Sum adjacent pairs in a list."
+  files:
+    - path: "src/pairs.js"
+      content: |
+        export function sumAdjacent(items) {
+          const totals = [];
+          for (let i = 0; i <= items.length; i++) {
+            totals.push(items[i] + items[i + 1]);
+          }
+          return totals;
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "js.correctness.off-by-one"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D1"
+      file: "src/pairs.js"
+      concepts:
+      - "loop runs one past the end"
+      - "items[items.length] is undefined"
+      - "last iteration adds undefined"
+  must_not: ["Call this a style issue.", "Suggest only renaming the variables."]
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): The loop condition is `i <= items.length`, so the last iteration reads items[items.length], which is undefined, and the sum becomes NaN. Could we use `i < items.length - 1` so every pair is in bounds?"
+weak_comment: "Off by one here."

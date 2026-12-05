@@ -1,0 +1,22 @@
+# FR-11 escalation areas — a change touching any of these carries a human
+# note and cannot receive a bare approve (verdict NEEDS_HUMAN when no
+# blocking findings remain). Path patterns are matched against changed files.
+version: "1.0.0"
+areas:
+  - name: authentication
+    paths: ["**/auth/**", "**/login*", "**/session*", "**/oauth*", "**/*auth*"]
+  - name: authorization
+    paths: ["**/authz/**", "**/permissions/**", "**/rbac/**", "**/*permission*"]
+  - name: cryptography
+    paths: ["**/crypto/**", "**/*crypto*", "**/*encrypt*", "**/*sign*"]
+  - name: payments
+    paths: ["**/billing/**", "**/payments/**", "**/webhooks/stripe*", "**/*stripe*", "**/*payment*"]
+  - name: data migrations
+    paths: ["**/migrations/**", "**/migrate/**", "**/*.sql"]
+  - name: new dependencies
+    paths: ["**/requirements*.txt", "**/pyproject.toml", "**/package.json", "**/go.mod", "**/Cargo.toml", "**/Gemfile"]
+  - name: infrastructure permissions
+    paths: ["**/*.tf", "**/terraform/**", "**/*.yaml", "**/k8s/**", "**/iam/**"]
+  - name: concurrency primitives
+    paths: ["**/*lock*", "**/*mutex*", "**/*thread*", "**/*queue*"]
+extra_paths: []  # repo config may add paths under escalate.add

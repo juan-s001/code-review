@@ -1,0 +1,16 @@
+# codereview.yaml — optional. Built-in models (muse, gemini, claude, ergo,
+# kimi, generic) work without this file. Add a new OpenAI-compatible model
+# here in <10 lines, no code change. Env vars are read at runtime.
+#
+# Example — add DeepSeek via its OpenAI-compatible API:
+# models:
+#   - name: deepseek
+#     provider: openai-compatible
+#     provider_name: DeepSeek
+#     model: deepseek-chat
+#     base_url: https://api.deepseek.com/v1
+#     api_key_env: DEEPSEEK_API_KEY
+#     description: DeepSeek Chat via OpenAI-compatible API.
+#
+# Then:  DEEPSEEK_API_KEY=... python -m codereview review app.py --model deepseek
+models: []

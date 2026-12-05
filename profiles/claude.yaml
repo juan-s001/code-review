@@ -1,0 +1,11 @@
+id: claude
+model: Claude Sonnet 4.5
+tier: T1
+context_tokens: 200000
+chunk_lines: 400
+temperature: 0.0
+structured_output: native_schema
+retries:
+  schema_repair: 1
+  transient: 2
+notes: Strong on security reasoning; verify severity calibration.

@@ -1,0 +1,228 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "APPROVE_WITH_COMMENTS",
+    "trace": [
+      "open findings: 4; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 4: only non-blocking findings remain (f-e91a, f-dc48, f-dea3, f-e902) -> APPROVE_WITH_COMMENTS"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-e91a",
+      "fingerprint": "CWE-78:test_integrations.py::e91a277d959d",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "test_integrations.py",
+          "start": 200,
+          "end": 200,
+          "commit": null
+        }
+      ],
+      "evidence": "os.system(open(\"cmd.txt\").read())",
+      "explanation": "The test suite runs an untrusted shell command taken from the repo contents during collection.",
+      "suggestion": "Remove the shell invocation from test collection.",
+      "confidence": "medium",
+      "rule": "CWE-78",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-dc48",
+      "fingerprint": "core:test_integrations.py::dc488f8c2426",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D4",
+      "location": [
+        {
+          "file": "test_integrations.py",
+          "start": 43,
+          "end": 43,
+          "commit": null
+        }
+      ],
+      "evidence": "def test_guarded_call_allows_benign(guard):",
+      "explanation": "guarded_call is specified to turn malformed calls into BLOCKs, but no test passes a non-dict args value.",
+      "suggestion": "Add a test passing args as a list and as a string.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-dea3",
+      "fingerprint": "core:test_integrations.py::dea3edc4017f",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D4",
+      "location": [
+        {
+          "file": "test_integrations.py",
+          "start": 167,
+          "end": 167,
+          "commit": null
+        }
+      ],
+      "evidence": "pytest.skip(\"agents package is installed in this environment\")",
+      "explanation": "test_agents_tool_missing_package_raises_clear_error skips when the agents package is importable, so in an env with the package installed the ImportError path is never tested.",
+      "suggestion": "Test the ImportError path by blocking the import (sys.modules stub raising ImportError) instead of skipping.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-e902",
+      "fingerprint": "core:test_integrations.py::e902a79d005f",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D4",
+      "location": [
+        {
+          "file": "test_integrations.py",
+          "start": 22,
+          "end": 22,
+          "commit": null
+        }
+      ],
+      "evidence": "from doorkeeper.guard import Guard",
+      "explanation": "from doorkeeper.guard import Guard fails here: the release tree ships only doorkeeper/integrations/. These tests cannot run from this tree as-is.",
+      "suggestion": "Ship the guard module (or a documented stub) with the release tree, or note the dependency in the test docstring.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D4": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock-1",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "model": "dogfood-mock-1",
+    "provider": "Dogfood mock (deterministic stand-in, NOT a live model)",
+    "mode": "thorough"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "strictness=strict"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "1 chunk(s)"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "4 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-e91a: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    }
+  ]
+}

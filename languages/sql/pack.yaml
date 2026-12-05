@@ -1,0 +1,27 @@
+id: sql
+display: SQL and migrations
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "SQL and migration safety: reversibility, locks, backfills, destructive ops and indexes."
+detect:
+  globs: ["**/*.sql"]
+  manifests: ["flyway.conf", "alembic.ini", "db/migrate"]
+tooling:
+  lint: "sqlfluff lint --format json {paths}"
+  format: "sqlfluff fix {paths}"
+  types: "n/a — validate against the target schema in CI"
+  test: "migration linter in CI (e.g. flyway validate / alembic check)"
+  security: "sqlfluff lint {paths} ; migration linter in CI"
+ingest:
+  sarif: ["**/sqlfluff.sarif", "**/results.sarif"]
+severity_floor:
+  sql.migrations.destructive-no-rollback: Blocker
+frameworks: [flyway, alembic, rails-migrations]
+rules:
+  - sql.migrations.reversible
+  - sql.migrations.long-lock
+  - sql.migrations.non-concurrent-index
+  - sql.migrations.unbatched-backfill
+  - sql.migrations.destructive-no-rollback
+  - sql.perf.missing-index
+  - sql.migrations.data-in-schema

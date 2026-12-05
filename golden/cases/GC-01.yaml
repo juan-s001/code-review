@@ -1,0 +1,47 @@
+id: "GC-01"
+title: "N+1 query inside a loop"
+language: "javascript"
+dimensions: ["D6"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "docx GC-01"
+change:
+  description: "Add an order summary endpoint for the account page."
+  files:
+    - path: "src/orders/summary.js"
+      content: |
+        async function getUserOrderSummaries(userId) {
+          const orders = await db.orders.findMany({ where: { userId } });
+          for (const order of orders) {
+            order.items = await db.orderItems.findMany({ where: { orderId: order.id } });
+          }
+          return orders;
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "js.perf.query-in-loop"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D6"
+      file: "src/orders/summary.js"
+      concepts: ["per-order query", "round trips grow with order count", "single batched query"]
+    - rule: "js.perf.unbounded-result"
+      severity: "Minor"
+      blocking: false
+      label: "question"
+      dimension: "D6"
+      file: "src/orders/summary.js"
+      concepts: ["no limit or pagination", "unbounded number of orders"]
+  must_not:
+  - "Suggest wrapping the loop in Promise.all as the fix"
+  - "Flag async and await or the mutation of order as a style problem"
+  - "Mark the pagination question as blocking"
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): Calling db.orderItems.findMany inside the for loop creates an N+1 query problem. If a customer has 50 orders, this triggers 51 database round-trips, and latency grows with every order. Could we fetch all items in one query with orderId: { in: orderIds } and group them by orderId in memory?"
+weak_comment: "This is slow, don't query in a loop."

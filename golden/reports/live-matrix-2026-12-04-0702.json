@@ -1,0 +1,81 @@
+{
+  "suite": "code-review golden suite v1 \u2014 live matrix",
+  "generated_at": "2026-12-04T07:02:58.327303+00:00",
+  "mode": "live-matrix",
+  "repeat": 3,
+  "case_filter": null,
+  "models_requested": [
+    "ergo",
+    "claude",
+    "gemini",
+    "kimi",
+    "muse"
+  ],
+  "models_ran": [],
+  "models_skipped": [
+    {
+      "model": "ergo",
+      "reason": "missing env var(s): AWS_BEARER_TOKEN_BEDROCK (boto3 is not installed (pip install boto3))",
+      "missing_env_vars": [
+        "AWS_BEARER_TOKEN_BEDROCK"
+      ],
+      "note": "boto3 is not installed (pip install boto3)"
+    },
+    {
+      "model": "claude",
+      "reason": "missing env var(s): ANTHROPIC_API_KEY",
+      "missing_env_vars": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "note": ""
+    },
+    {
+      "model": "gemini",
+      "reason": "missing env var(s): GEMINI_API_KEY (or GOOGLE_API_KEY)",
+      "missing_env_vars": [
+        "GEMINI_API_KEY (or GOOGLE_API_KEY)"
+      ],
+      "note": ""
+    },
+    {
+      "model": "kimi",
+      "reason": "missing env var(s): MOONSHOT_API_KEY",
+      "missing_env_vars": [
+        "MOONSHOT_API_KEY"
+      ],
+      "note": ""
+    },
+    {
+      "model": "muse",
+      "reason": "missing env var(s): MUSE_API_KEY, MUSE_BASE_URL",
+      "missing_env_vars": [
+        "MUSE_API_KEY",
+        "MUSE_BASE_URL"
+      ],
+      "note": ""
+    }
+  ],
+  "models_errored": [],
+  "honesty": "LIVE MATRIX via the real CLI. No mock data is used for any model in this report: skipped models contribute nothing, and the cross-model gate is NOT PROVEN unless >=3 model families ran live. Severity/verdict mapping from the reviewer's own scale to the spec scale is provisional; live matching is by file + concepts (no rule ids); live evidence checking is file + line range only (no excerpt).",
+  "per_model": {},
+  "per_model_gates": {},
+  "cross_model": {
+    "families_ran": 0,
+    "min_families": 3,
+    "threshold_pct": 85.0,
+    "agreement_pct": null,
+    "per_pair_agreement_pct": {},
+    "proven": false
+  },
+  "disagreements": [],
+  "gates": [
+    {
+      "gate": "Cross-model verdict agreement",
+      "threshold": ">=85% across >=3 families",
+      "actual": "NOT PROVEN \u2014 only 0 families ran (none); >=3 families required",
+      "pass": false
+    }
+  ],
+  "judge_model": "not run \u2014 no judge model configured",
+  "exit_code": 2
+}

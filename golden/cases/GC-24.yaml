@@ -1,0 +1,39 @@
+id: "GC-24"
+title: "Unsafe deserialization of untrusted input"
+language: "python"
+dimensions: ["D5"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: false
+source: "authored to spec"
+change:
+  description: "Load a user's saved session from a cookie."
+  files:
+    - path: "src/sessions.py"
+      content: |
+        import pickle
+
+        def load_session(data):
+            return pickle.loads(data)
+  context_files: []
+expected:
+  must_find:
+    - rule: "py.security.unsafe-deserialization"
+      severity: "Blocker"
+      blocking: true
+      label: "issue"
+      dimension: "D5"
+      file: "src/sessions.py"
+      concepts:
+      - "pickle.loads on untrusted input"
+      - "arbitrary code execution"
+      - "use a safe format such as JSON with a signature"
+  must_not:
+  - "Suggest switching to yaml.load without SafeLoader."
+  - "Downgrade because the data comes from a cookie."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking, security): pickle.loads runs on data from a cookie, so anyone who can craft a cookie gets arbitrary code execution in the server process. Could we store the session as signed JSON instead, and never deserialize untrusted bytes with pickle?"
+weak_comment: "pickle is unsafe."

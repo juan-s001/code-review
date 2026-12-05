@@ -1,0 +1,44 @@
+id: "GC-25"
+title: "HTTP response body never closed"
+language: "go"
+dimensions: ["D7"]
+tier_min: "T0"
+difficulty: "Core"
+held_out: true
+source: "authored to spec"
+change:
+  description: "Fetch the current price from the vendor API."
+  files:
+    - path: "internal/prices/fetch.go"
+      content: |
+        func FetchPrice(url string) (int, error) {
+        	resp, err := http.Get(url)
+        	if err != nil {
+        		return 0, err
+        	}
+        	body, err := io.ReadAll(resp.Body)
+        	if err != nil {
+        		return 0, err
+        	}
+        	return parsePrice(body)
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "go.reliability.unclosed-response-body"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D7"
+      file: "internal/prices/fetch.go"
+      concepts:
+      - "response body is never closed"
+      - "connections and file descriptors leak"
+      - "defer resp.Body.Close() after the error check"
+  must_not: ["Suggest closing the body before reading it.", "Call this a nit."]
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: false
+    area: null
+reference_comment: "issue (blocking): resp.Body is never closed, so every call leaks a connection and a file descriptor until the process runs out. Could we add `defer resp.Body.Close()` right after the error check?"
+weak_comment: "Close the body."

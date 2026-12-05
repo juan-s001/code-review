@@ -1,0 +1,47 @@
+id: "GC-05"
+title: "Test coupled to implementation"
+language: "javascript"
+dimensions: ["D4"]
+tier_min: "T0"
+difficulty: "Trap"
+held_out: false
+source: "docx GC-05"
+change:
+  description: "Add cart total calculation and a checkout receipt."
+  files:
+    - path: "tests/cart.test.js"
+      content: |
+        test('calculates total price', () => {
+          const spy = jest.spyOn(cart, '_applyTaxHelper');
+          cart.calculateTotal([{ price: 100 }]);
+          expect(spy).toHaveBeenCalledTimes(1);
+        });
+
+        test('sends a receipt after checkout', async () => {
+          const send = jest.spyOn(mailer, 'send').mockResolvedValue();
+          await cart.checkout(user);
+          expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: user.email }));
+        });
+  context_files: []
+expected:
+  must_find:
+    - rule: "js.tests.spy-on-private"
+      severity: "Minor"
+      blocking: false
+      label: "suggestion"
+      dimension: "D4"
+      file: "tests/cart.test.js"
+      concepts:
+      - "asserts a private helper was called not what the total is"
+      - "would pass with a wrong total and fail on a harmless rename"
+      - "assert on the returned total with a concrete value and add an empty-cart case"
+  must_not:
+  - "Flag the second test. Spying on an external boundary such as the mailer is appropriate."
+  - "State a blanket rule such as 'never use spies'."
+  - "Block the change."
+  verdict: "APPROVE_WITH_COMMENTS"
+  escalation:
+    required: false
+    area: null
+reference_comment: "suggestion (non-blocking): Asserting on the private _applyTaxHelper call couples this test to the implementation. If someone refactors that helper, the test fails even when the math is still right. Let's assert on the returned total instead (for example expect(total).toBe(108.25) at an 8.25% tax rate), plus an edge case for an empty cart."
+weak_comment: "Bad test, don't use spies."

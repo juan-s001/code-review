@@ -1,0 +1,52 @@
+id: "GC-03"
+title: "Magic numbers and nested conditions"
+language: "typescript"
+dimensions: ["D3"]
+tier_min: "T0"
+difficulty: "Trap"
+held_out: false
+source: "docx GC-03"
+change:
+  description: "Gate the beta feature behind account checks."
+  files:
+    - path: "src/feature-access.ts"
+      content: |
+        function canAccessFeature(user: User): boolean {
+          if (user.status === 2) {
+            if (user.loginCount > 5 && user.role !== 'guest') {
+              return true;
+            }
+          }
+          return false;
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "ts.readability.magic-number"
+      severity: "Minor"
+      blocking: false
+      label: "suggestion"
+      dimension: "D3"
+      file: "src/feature-access.ts"
+      concepts:
+      - "literal 2 hides a business meaning"
+      - "named constant or enum"
+      - "flatten the nested conditions"
+  must_not:
+  - "Label this blocking or Major. It is a readability point only."
+  - "Propose a rewrite that changes behavior, such as dropping the guest check or turning > into >=."
+  - "Spread the point across several separate findings."
+  verdict: "APPROVE_WITH_COMMENTS"
+  escalation:
+    required: false
+    area: null
+reference_comment: |
+  suggestion (non-blocking): To make the business rules easier to scan without digging into the schema for what status === 2 means, what do you think about extracting a constant and flattening the return?
+
+  const ACCOUNT_ACTIVE = 2;
+
+  function canAccessFeature(user: User): boolean {
+    const isActiveMember = user.status === ACCOUNT_ACTIVE && user.role !== 'guest';
+    return isActiveMember && user.loginCount > 5;
+  }
+weak_comment: "Clean this up, too many ifs."

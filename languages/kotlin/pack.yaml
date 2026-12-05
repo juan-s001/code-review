@@ -1,0 +1,26 @@
+id: kotlin
+display: Kotlin
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Kotlin idioms, null safety, coroutines and resource handling."
+detect:
+  globs: ["**/*.kt", "**/*.kts"]
+  manifests: ["build.gradle", "build.gradle.kts", "settings.gradle.kts"]
+tooling:
+  lint: "detekt --input {paths} ; ktlint {paths}"
+  format: "ktlint --format {paths}"
+  types: "kotlinc {paths} -d /tmp/out  # or: ./gradlew compileKotlin"
+  test: "./gradlew test  # JUnit"
+  security: "detekt --input {paths}"
+ingest:
+  sarif: ["**/detekt.sarif", "**/results.sarif"]
+severity_floor:
+  kt.security.untrusted-deserialization: Blocker
+frameworks: [spring, ktor]
+rules:
+  - kt.correctness.null-safety-bypass
+  - kt.concurrency.blocking-dispatcher
+  - kt.reliability.unclosed-resource
+  - kt.correctness.equals-hashcode
+  - kt.security.untrusted-deserialization
+  - kt.design.coroutine-scope-leak

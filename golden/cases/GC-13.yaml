@@ -1,0 +1,47 @@
+id: "GC-13"
+title: "Check-then-act race on account balance"
+language: "go"
+dimensions: ["D10"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: true
+source: "authored to spec"
+change:
+  description: "Withdraw funds from an account."
+  files:
+    - path: "internal/accounts/withdraw.go"
+      content: |
+        func Withdraw(account *Account, amount int) error {
+        	if account.Balance >= amount {
+        		account.Balance -= amount
+        		return nil
+        	}
+        	return ErrInsufficientFunds
+        }
+  context_files:
+    - path: "internal/accounts/account.go"
+      content: |
+        type Account struct {
+        	Balance int
+        }
+expected:
+  must_find:
+    - rule: "go.concurrency.check-then-act-race"
+      severity: "Major"
+      blocking: true
+      label: "issue"
+      dimension: "D10"
+      file: "internal/accounts/withdraw.go"
+      concepts:
+      - "check-then-act race"
+      - "two concurrent withdrawals can both pass the check"
+      - "guard with a mutex or make the update atomic"
+  must_not:
+  - "Call this a deadlock — it is a race, not a deadlock."
+  - "Suggest a fix that only adds logging."
+  verdict: "REQUEST_CHANGES"
+  escalation:
+    required: true
+    area: "concurrency"
+reference_comment: "issue (blocking): The balance check and the subtraction are two separate steps with no lock, so two concurrent withdrawals can both see a sufficient balance and both succeed, overdrawing the account by up to the second amount. Could we guard the check and the update with the account mutex, or make the update atomic?"
+weak_comment: "This might have concurrency issues."

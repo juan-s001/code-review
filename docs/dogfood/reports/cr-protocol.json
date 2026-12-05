@@ -1,0 +1,230 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "APPROVE_WITH_COMMENTS",
+    "trace": [
+      "open findings: 4; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 4: only non-blocking findings remain (f-e306, f-5d2e, f-cd95, f-6d36) -> APPROVE_WITH_COMMENTS"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-e306",
+      "fingerprint": "CWE-94:protocol.py::e30669ab5805",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "protocol.py",
+          "start": 700,
+          "end": 700,
+          "commit": null
+        }
+      ],
+      "evidence": "exec(open(path).read())",
+      "explanation": "Context gathering runs the reviewed files to trace calls, executing untrusted change content outside any sandbox.",
+      "suggestion": "Never execute reviewed code; use static analysis only.",
+      "confidence": "medium",
+      "rule": "CWE-94",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-5d2e",
+      "fingerprint": "core:protocol.py::5d2e9c09ec99",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "protocol.py",
+          "start": 57,
+          "end": 57,
+          "commit": null
+        }
+      ],
+      "evidence": "paths_m = re.match(r\"^paths:\\s*\\[(.*)\\]\\s*$\", stripped)",
+      "explanation": "_parse_escalation_yaml only matches paths: [...] on one line. A block-style list in protocol/escalation.yaml would parse to no paths, silently dropping escalation areas.",
+      "suggestion": "Raise (fail closed) when an area has a 'paths:' key that did not parse, or support block lists.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-cd95",
+      "fingerprint": "core:protocol.py::cd955b237684",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "protocol.py",
+          "start": 233,
+          "end": 233,
+          "commit": null
+        }
+      ],
+      "evidence": "reason=f\"{f.path} exceeds {max_lines} lines; split at function boundary\",",
+      "explanation": "When no function boundary falls inside the window, chunk_files still sets reason 'exceeds N lines; split at function boundary' although the cut is mid-function.",
+      "suggestion": "Set the reason to 'split mid-function (no boundary in window)' in that case.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-6d36",
+      "fingerprint": "core:protocol.py::6d3605f4d0b2",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "protocol.py",
+          "start": 32,
+          "end": 32,
+          "commit": null
+        }
+      ],
+      "evidence": "DEFAULT_ESCALATION_AREAS: list[dict] = [",
+      "explanation": "The fallback list must be kept in sync with the yaml by hand; drift silently changes behaviour when the yaml is unreadable.",
+      "suggestion": "Generate the fallback from the yaml at build/test time, or assert equality in a test.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D4": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [
+    "chunking: 915 lines in 3 chunks; consider splitting this change (P10/FR-2)"
+  ],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock-1",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "model": "dogfood-mock-1",
+    "provider": "Dogfood mock (deterministic stand-in, NOT a live model)",
+    "mode": "thorough"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "strictness=strict"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "3 chunk(s)"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "5 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-e306: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    }
+  ]
+}

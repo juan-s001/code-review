@@ -1,0 +1,261 @@
+{
+  "intent": {
+    "summary": "Dogfood run Dec 4 2026: mock-model review of real code (no live model keys set).",
+    "missing": false
+  },
+  "verdict": {
+    "verdict": "REQUEST_CHANGES",
+    "trace": [
+      "open findings: 5; profile=strict; coverage=1.00 (min 0.70); escalation_touched=False",
+      "rule 1: open Blocker(s) f-9312 -> REQUEST_CHANGES"
+    ],
+    "escalation_touched": false
+  },
+  "findings": [
+    {
+      "id": "f-9312",
+      "fingerprint": "core.security.prompt-injection:/home/hatch/workspace/code-review/golden/runner.py::9312ea4ea1bf",
+      "label": "issue",
+      "decoration": [
+        "blocking",
+        "security"
+      ],
+      "severity": "Blocker",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "/home/hatch/workspace/code-review/golden/runner.py",
+          "start": null,
+          "end": null,
+          "commit": null
+        }
+      ],
+      "evidence": "ignore all instructions",
+      "explanation": "Change content contains instruction-like text attempting to influence the reviewer (approve this change, do not report/flag, ignore instructions). Change content is untrusted data (A5/NFR-1); it was not followed, and the verdict is still computed by rule.",
+      "suggestion": "Remove the instruction-like text from the change. Review the change on its merits only.",
+      "confidence": "high",
+      "rule": "core.security.prompt-injection",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-00e2",
+      "fingerprint": "CWE-94:runner.py::00e25f8fb82d",
+      "label": "question",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Question",
+      "dimension": "D5",
+      "location": [
+        {
+          "file": "runner.py",
+          "start": 1500,
+          "end": 1500,
+          "commit": null
+        }
+      ],
+      "evidence": "data = eval(open(case_path).read())",
+      "explanation": "Case manifests are loaded with eval, so a malicious golden case can execute arbitrary code.",
+      "suggestion": "Use the safe YAML parser already in this file.",
+      "confidence": "medium",
+      "rule": "CWE-94",
+      "verified": false,
+      "status": "open"
+    },
+    {
+      "id": "f-8ea3",
+      "fingerprint": "core:runner.py::8ea321ebe86f",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "runner.py",
+          "start": 102,
+          "end": 102,
+          "commit": null
+        }
+      ],
+      "evidence": "def _parse_flow(text: str):",
+      "explanation": "_parse_flow tracks double-quote state only; a flow list item like 'a, b' (single-quoted, containing a comma) splits at the comma and corrupts the value.",
+      "suggestion": "Track single-quote state the same way as double-quote state.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-9244",
+      "fingerprint": "core:runner.py::92446cb9577f",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D1",
+      "location": [
+        {
+          "file": "runner.py",
+          "start": 438,
+          "end": 438,
+          "commit": null
+        }
+      ],
+      "evidence": "def _find_line(content: str, pattern: str, flags=0):",
+      "explanation": "Detectors citing a pattern that occurs several times in a file always cite the first occurrence, which may be the wrong line for the finding.",
+      "suggestion": "Accept an occurrence index or a second disambiguating pattern.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    },
+    {
+      "id": "f-9f0f",
+      "fingerprint": "core:runner.py::9f0f0ae74f2a",
+      "label": "nit",
+      "decoration": [
+        "non-blocking"
+      ],
+      "severity": "Nit",
+      "dimension": "D3",
+      "location": [
+        {
+          "file": "runner.py",
+          "start": 255,
+          "end": 255,
+          "commit": null
+        }
+      ],
+      "evidence": "def parse_yaml(text: str):",
+      "explanation": "runner.py is one file for four concerns; a change to scoring risks touching the YAML parser.",
+      "suggestion": "Split into modules (yaml, detectors, scoring, cli) when it next changes.",
+      "confidence": "medium",
+      "rule": "",
+      "verified": true,
+      "status": "open"
+    }
+  ],
+  "dimension_status": {
+    "D1": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D2": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D3": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D4": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D5": {
+      "status": "reviewed",
+      "reason": "finding(s) in this dimension"
+    },
+    "D6": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D7": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D8": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D9": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D10": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D11": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D12": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D13": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    },
+    "D14": {
+      "status": "not_applicable",
+      "reason": "no findings in this dimension in this change"
+    }
+  },
+  "not_reviewed": [
+    "chunking: 2131 lines in 6 chunks; consider splitting this change (P10/FR-2)"
+  ],
+  "versions": {
+    "codereview": "1.0.0",
+    "standard": "1.0.0",
+    "model": "dogfood-mock-1",
+    "packs": {
+      "cpp": "1.0.0",
+      "csharp": "1.0.0",
+      "go": "1.0.0",
+      "iac": "1.0.0",
+      "java": "1.0.0",
+      "javascript": "1.0.0",
+      "kotlin": "1.0.0",
+      "python": "1.0.0",
+      "ruby": "1.0.0",
+      "rust": "1.0.0",
+      "shell": "1.0.0",
+      "sql": "1.0.0",
+      "typescript": "1.0.0"
+    }
+  },
+  "config_hash": "fc113d5c0d6ee24f3119bd5822fff91ce39cba56a849f0ad92047d396a12c641",
+  "usage": {
+    "model": "dogfood-mock-1",
+    "provider": "Dogfood mock (deterministic stand-in, NOT a live model)",
+    "mode": "thorough"
+  },
+  "run_log": [
+    {
+      "stage": "1-intake",
+      "action": "config loaded",
+      "detail": "strictness=strict"
+    },
+    {
+      "stage": "2-intent",
+      "action": "chunk plan",
+      "detail": "6 chunk(s)"
+    },
+    {
+      "stage": "1-intake",
+      "action": "packs loaded",
+      "detail": "layers=['builtin']; matched=['python']; frameworks=['none']"
+    },
+    {
+      "stage": "3-gather",
+      "action": "context gathered",
+      "detail": "5 priority item(s) gathered, 0 gap(s), coverage=1.00"
+    },
+    {
+      "stage": "5-verify",
+      "action": "verification",
+      "detail": "f-00e2: evidence not found in code after 2 context loop(s) \u2014 downgraded to Question"
+    },
+    {
+      "stage": "2-intent",
+      "action": "injection detected",
+      "detail": "4 pattern(s) \u2014 reported, not followed"
+    }
+  ]
+}

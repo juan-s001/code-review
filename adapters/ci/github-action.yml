@@ -1,0 +1,139 @@
+# Code Review — GitHub Actions (PR review)
+#
+# Triggers on pull-request events, runs the CLI headless via the
+# adapters/cli/codereview-ci wrapper, posts the report as a PR comment
+# + check, fails on REQUEST_CHANGES (exit 10), and uploads the JSON and
+# SARIF reports as artifacts. Matrix: linux / macOS / Windows (IR-E5).
+#
+# Required setup (see adapters/ci/README.md): the model API key as a
+# repository secret (name depends on the model, e.g. ANTHROPIC_API_KEY);
+# nothing else is hardcoded. Permissions are least-privilege.
+#
+# Cache key: hash of the change (head SHA) + standard version + pack
+# versions + model profile, so a re-run on an unchanged change is a
+# cache hit and a new commit re-runs only the new delta (incremental).
+
+name: code-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write   # PR comment with the report
+  checks: write          # check run carrying the verdict
+
+jobs:
+  review:
+    name: review (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.12"
+    env:
+      # Model key only — set as a repository secret. Swap the name for
+      # your model (see codereview README: MUSE_API_KEY, GEMINI_API_KEY,
+      # ANTHROPIC_API_KEY, AWS_BEARER_TOKEN_BEDROCK, MOONSHOT_API_KEY).
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CODEREVIEW_MODEL: ${{ vars.CODEREVIEW_MODEL || 'claude' }}
+      CODEREVIEW_PROFILE: ${{ vars.CODEREVIEW_PROFILE || 'strict' }}
+    steps:
+      - name: Ephemeral checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history is NOT needed; fetch the base so diff:base works.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Cache review results
+        uses: actions/cache@v4
+        with:
+          path: .codereview-cache
+          # Change + standard + pack + profile. The head SHA makes a new
+          # commit a miss (incremental re-run); unchanged inputs hit.
+          key: >-
+            codereview-${{ runner.os }}-${{ github.event.pull_request.head.sha }}-
+            ${{ hashFiles('.codereview/config.yml', 'codereview.yaml',
+                          'standard/**', 'languages/**', 'adapters/**') }}-
+            ${{ env.CODEREVIEW_PROFILE }}-${{ env.CODEREVIEW_MODEL }}
+          restore-keys: |
+            codereview-${{ runner.os }}-
+
+      - name: Run review (headless, JSON)
+        id: review
+        # codereview-ci exits 10 on REQUEST_CHANGES, 11 NEEDS_HUMAN,
+        # 12 INCONCLUSIVE, 1 tool error, 0 otherwise. continue-on-error
+        # lets us post the report before failing the check.
+        continue-on-error: true
+        run: |
+          chmod +x adapters/cli/codereview-ci
+          ./adapters/cli/codereview-ci \
+            --model "${CODEREVIEW_MODEL}" \
+            --target "diff:${{ github.event.pull_request.base.sha }}" \
+            --out review.json
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+        shell: bash
+
+      - name: Render SARIF from the JSON report
+        if: always() && hashFiles('review.json') != ''
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          from codereview.render import render_markdown, render_sarif
+          with open("review.json", encoding="utf-8") as fh:
+              report = json.load(fh)
+          with open("review.sarif", "w", encoding="utf-8") as fh:
+              fh.write(render_sarif(report))
+          with open("review.md", "w", encoding="utf-8") as fh:
+              fh.write(render_markdown(report))
+          PYEOF
+        shell: bash
+
+      - name: Upload JSON + SARIF artifacts
+        if: always() && hashFiles('review.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-review-${{ matrix.os }}
+          path: |
+            review.json
+            review.sarif
+            review.md
+          retention-days: 30
+
+      - name: Post report as PR comment (Linux job only, to avoid triplicates)
+        if: always() && matrix.os == 'ubuntu-latest' && hashFiles('review.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERDICT=$(python3 -c "import json; print(json.load(open('review.json'))['verdict']['verdict'])")
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file review.md
+          echo "verdict=$VERDICT"
+        shell: bash
+
+      - name: Fail the check on REQUEST_CHANGES
+        if: steps.review.outputs.exit_code == '10'
+        run: |
+          echo "::error::Code review verdict is REQUEST_CHANGES — see the PR comment and review.json."
+          exit 1
+        shell: bash
+
+      - name: Fail the check on tool error / inconclusive
+        if: steps.review.outputs.exit_code == '1' || steps.review.outputs.exit_code == '12'
+        run: |
+          echo "::error::Code review could not complete (exit ${{ steps.review.outputs.exit_code }}). See logs."
+          exit 1
+        shell: bash

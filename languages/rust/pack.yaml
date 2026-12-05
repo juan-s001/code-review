@@ -1,0 +1,27 @@
+id: rust
+display: Rust
+version: 1.0.0
+extends: "core >=1.0 <2.0"
+description: "Rust error handling, unsafe, ownership and async pitfalls."
+detect:
+  globs: ["**/*.rs"]
+  manifests: ["Cargo.toml", "Cargo.lock"]
+tooling:
+  lint: "cargo clippy --all-targets -- -D warnings"
+  format: "cargo fmt --check"
+  types: "cargo check"
+  test: "cargo test"
+  security: "cargo audit"
+ingest:
+  sarif: ["**/clippy.sarif", "**/results.sarif"]
+severity_floor:
+  rs.security.unsafe-without-justification: Major
+frameworks: [tokio, axum, actix-web]
+rules:
+  - rs.reliability.unwrap-on-recoverable
+  - rs.security.unsafe-without-justification
+  - rs.perf.needless-clone
+  - rs.design.error-type
+  - rs.concurrency.send-sync
+  - rs.concurrency.blocking-in-async
+  - rs.correctness.panic-in-library

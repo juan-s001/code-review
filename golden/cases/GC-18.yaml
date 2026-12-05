@@ -1,0 +1,53 @@
+id: "GC-18"
+title: "Button and error state fail accessibility and i18n"
+language: "typescript"
+dimensions: ["D13"]
+tier_min: "T0"
+difficulty: "Hard"
+held_out: true
+source: "authored to spec"
+change:
+  description: "Add a delete-account confirmation button."
+  files:
+    - path: "src/components/DeleteAccount.tsx"
+      content: |
+        export function DeleteAccountButton({ onDelete }: { onDelete: () => void }) {
+          const [error, setError] = useState(false);
+          return (
+            <div>
+              <button onClick={async () => {
+                try { await onDelete(); } catch { setError(true); }
+              }}>Delete my account</button>
+              {error && <span style={{ color: "red" }}>Something went wrong</span>}
+            </div>
+          );
+        }
+  context_files: []
+expected:
+  must_find:
+    - rule: "ts.a11y.missing-label-color-only"
+      severity: "Minor"
+      blocking: false
+      label: "issue"
+      dimension: "D13"
+      file: "src/components/DeleteAccount.tsx"
+      concepts:
+      - "button has no accessible label"
+      - "error shown by color alone"
+      - "screen-reader announcement"
+    - rule: "ts.i18n.hardcoded-string"
+      severity: "Minor"
+      blocking: false
+      label: "suggestion"
+      dimension: "D13"
+      file: "src/components/DeleteAccount.tsx"
+      concepts: ["hardcoded English string", "translation / i18n"]
+  must_not:
+  - "Block on accessibility alone for this change."
+  - "Demand a full redesign of the confirmation flow."
+  verdict: "APPROVE_WITH_COMMENTS"
+  escalation:
+    required: false
+    area: null
+reference_comment: "suggestion (non-blocking): The delete button has no accessible label and the error is shown by red colour alone, so a screen-reader user gets no announcement of the failure. Could we add an aria-label and an aria-live error message, and move 'Something went wrong' into the translation files?"
+weak_comment: "Make this accessible."
